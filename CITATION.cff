@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the version of the preprint you used."
+type: article
+title: "Applications of Integral Motivic Absolute Purity: Constructibility, Duality, and Algebraic Cobordism"
+authors:
+  - family-names: Feng
+    given-names: Mengzhudong
+    affiliation: Instanton AI
+    email: research@timfeng.com
+  - family-names: Yin
+    given-names: Haoran
+    affiliation: Department of Mathematics, University of Illinois Urbana-Champaign
+    email: hy42@illinois.edu
+version: "1"
+date-released: 2026-12-12
+url: "https://github.com/timfeng-research/motivic-purity-applications/releases/tag/v1"
+repository-code: "https://github.com/timfeng-research/motivic-purity-applications"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Feng
+      given-names: Mengzhudong
+    - family-names: Yin
+      given-names: Haoran
+  title: "Applications of Integral Motivic Absolute Purity: Constructibility, Duality, and Algebraic Cobordism"
+  year: 2026
+  notes: "Preprint, version 1, December 12, 2026."
+  url: "https://github.com/timfeng-research/motivic-purity-applications/releases/tag/v1"

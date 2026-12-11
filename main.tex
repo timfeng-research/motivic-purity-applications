@@ -1,0 +1,907 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amscd,mathtools,booktabs}
+\usepackage{lmodern,microtype,xcolor,xurl}
+\definecolor{linkblue}{RGB}{31,64,104}
+\usepackage[colorlinks=true,allcolors=linkblue,bookmarksnumbered=true,bookmarksdepth=3]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{maincor}{Corollary}[mainthm]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Macros harmonized with Feng--Yin (2026)
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\HZ}{H\mathbb{Z}}
+\newcommand{\SH}{\mathrm{SH}}
+\newcommand{\KGL}{\mathrm{KGL}}
+\newcommand{\kgl}{\mathrm{kgl}}
+\newcommand{\MGL}{\mathrm{MGL}}
+\newcommand{\KH}{KH}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\pur}{\operatorname{pur}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\Fil}{\operatorname{Fil}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Hom}{\underline{\mathrm{Hom}}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+
+\setlength{\emergencystretch}{1.6em}
+\setcounter{tocdepth}{2}
+
+\hypersetup{
+  pdftitle={Applications of Integral Motivic Absolute Purity: Constructibility, Duality, and Algebraic Cobordism},
+  pdfauthor={Mengzhudong Feng and Haoran Yin},
+  pdfsubject={Integral motivic absolute purity, constructibility, Grothendieck--Verdier duality, filtered devissage, and the local Chow group problem},
+  pdfkeywords={motivic absolute purity, constructible spectrum, Grothendieck--Verdier duality, slice filtration, algebraic cobordism, local Chow group}
+}
+
+\title[Applications of integral motivic absolute purity]{Applications of Integral Motivic Absolute Purity:\\ Constructibility, Duality, and Algebraic Cobordism}
+
+\newcommand{\fenginstitution}{Instanton AI}
+\newcommand{\yininstitution}{Department of Mathematics, University of Illinois Urbana-Champaign}
+\author[Mengzhudong Feng]{Mengzhudong Feng\textsuperscript{1}}
+\address[Mengzhudong Feng]{\fenginstitution}
+\email{research@timfeng.com}
+\author[Haoran Yin]{Haoran Yin\textsuperscript{2}}
+\address[Haoran Yin]{\yininstitution, Urbana, Illinois, USA}
+\email{hy42@illinois.edu}
+
+\date{December 12, 2026}
+\subjclass[2020]{Primary 14F42. Secondary 14C25, 14C35, 19E15}
+\keywords{Motivic absolute purity, constructible spectrum, Grothendieck--Verdier duality, slice filtration, algebraic cobordism, local Chow group}
+
+\makeatletter
+\g@addto@macro\@setauthors{%
+  \par\nobreak\smallskip
+  {\centering\footnotesize
+   \textsuperscript{1}\fenginstitution\par
+   \textsuperscript{2}\yininstitution\par}}
+\makeatother
+
+\begin{document}
+\raggedbottom
+
+\begin{abstract}
+Based on our integral absolute purity theorems for motivic cohomology and the motivic sphere, we develop three applications in stable motivic homotopy theory. First, over a wide class of Noetherian bases (such as finite-type schemes over \(\Z\), perfect fields, or \(p\)-adic rings of integers), we prove that the six operations preserve constructible integral motivic spectra and establish Grothendieck--Verdier biduality on compact spectra. Second, we prove integral filtered d\'evissage for the slice filtration on algebraic \(K\)-theory, lifting Quillen's localization sequence to a filtered fiber sequence. Third, for any regular local ring, we show that Voevodsky's Lazard coefficient formula for algebraic cobordism is equivalent to the vanishing of positive-codimension Chow groups. This yields the integral formula in dimensions at most three, including ramified mixed-characteristic rings, as well as several four-dimensional cases.
+\end{abstract}
+
+\maketitle
+
+{\small\tableofcontents}
+\clearpage
+
+\section{Introduction}\label{sec:intro}
+
+In stable motivic homotopy theory, relative purity identifies the exceptional pullback \(u^!\one_S\) along a smooth morphism \(u:X\to S\) with the Thom spectrum \(\Th_X(T_u)\) of its relative tangent bundle. \emph{Absolute purity} extends this phenomenon to arbitrary regular closed immersions \(i:Z\hookrightarrow X\) between regular Noetherian schemes---with no smooth base scheme assumed, and in particular across mixed characteristic---by identifying the exceptional pullback \(i^!\one_X\) of the motivic sphere spectrum with the inverse Thom sphere \(\Th_Z(-N_i)\) of the normal bundle \(N_i=N_{Z/X}\).
+
+Recent work of the authors \cite{FY26}, building on the released strict log resolution theorems of the Resolution Lean project \cite{resLean}, establishes absolute purity integrally for both \(\A^1\)-invariant motivic cohomology \(\HZ\) and the motivic sphere spectrum \(\one\) along every closed immersion of regular Noetherian schemes. The purpose of this paper is to develop three major consequences of these integral purity theorems:
+\begin{enumerate}
+  \item finiteness (constructibility) for the full six-functor formalism and Grothendieck--Verdier biduality in integral stable motivic homotopy categories \(\SH(-)\) (Section~\ref{sec:construct});
+  \item integral filtered d\'evissage and a filtered localization sequence for the slice filtration on algebraic \(K\)-theory (Section~\ref{sec:filtered});
+  \item an integral criterion reducing Voevodsky's Lazard coefficient conjecture for algebraic cobordism \(\MGL\) over regular local rings to the Claborn--Fossum local Chow group problem, yielding new unconditional-in-degree integral cases in mixed characteristic (Section~\ref{sec:cobordism}).
+\end{enumerate}
+
+\subsection{Main theorems}\label{subsec:main-theorems}
+
+For any Noetherian scheme \(T\), let \(\SH(T)\) denote the integral Nisnevich stable motivic homotopy category of \(T\), and write \(\SH_c(T)\subset\SH(T)\) for the full subcategory of \emph{constructible} spectra, which on qcqs (in particular Noetherian) schemes coincides with the subcategory of compact objects. All four main theorems below assume the strict log resolution input \textup{(LR)} and the resulting integral absolute purity theorems \cite[Theorems~A and~B]{FY26} recalled in Section~\ref{subsec:inputs}; the sharper conditional statements in Sections~\ref{sec:construct}--\ref{sec:cobordism} isolate the exact geometric or purity hypotheses needed for each argument.
+
+Recall that a field \(k\) of characteristic \(p>0\) is \emph{\(F\)-finite} if the Frobenius extension has finite degree, i.e., \([k:k^p]<\infty\). Typical examples of the base scheme \(B\) below include any scheme of finite type over \(\Z\), over a perfect field, or over the ring of integers of a \(p\)-adic field: these bases are excellent \cite[Tags~07QW, 07QU]{cStacks}, and their positive-characteristic residue fields are finitely generated over perfect fields, hence \(F\)-finite.
+
+For Theorems~\ref{main:A} and~\ref{main:B}, fix a finite-dimensional quasi-excellent Noetherian scheme \(B\) such that every residue field of \(B\) of positive characteristic is \(F\)-finite.
+
+\begin{mainthm}[Constructibility]\label{main:A}
+Let \(X\) and \(Y\) be schemes of finite type over \(B\). For a \(B\)-morphism \(f:X\to Y\), each functor below preserves constructible spectra under the indicated hypothesis:
+\begin{enumerate}
+  \item \(f^*\) for every \(f\);
+  \item \(f_*\) for every \(f\) of finite type, including nonseparated \(f\);
+  \item \(f_!\) for every \(f\) separated of finite type;
+  \item \(f^!\) for every \(f\) separated of finite type.
+\end{enumerate}
+Moreover, for every finite-type \(B\)-scheme \(T\) and all \(M,N\in\SH_c(T)\), both \(M\otimes N\) and \(\Hom_T(M,N)\) belong to \(\SH_c(T)\).
+\end{mainthm}
+
+The architecture of the proof is summarized in Section~\ref{sec:construct}. Using the strict log resolution input \textup{(LR)} on the finite normalization of each integral finite-type \(B\)-scheme produces a regular proper birational modification, condition~\textup{(R)} (Corollary~\ref{cor:cbase}(1)). Because a scheme and its modification share a dense open subscheme, localization sequences and Noetherian induction on the dimension of the complementary loci show that the proper pushforwards \(p_*\one_Y(m)\), with \(p:Y\to T\) proper and \(Y\) regular, thickly generate \(\SH_c(T)\). In particular, the larger family of proper direct images of invertible spectra from regular schemes thickly generates \(\SH_c(T)\), condition~\textup{(G)} (Lemma~\ref{lem:creggen}). Integral sphere purity implies that the exceptional pullback of an invertible spectrum along any separated finite-type morphism between regular schemes remains invertible. This allows us to compute duals explicitly on the generators in~\textup{(G)} (Theorem~\ref{thm:cdual}), from which constructibility for \(f^!\), \(\Hom_T\), and \(f_*\) follows by base change, adjunction, localization, and compactification (Theorem~\ref{thm:coperations}).
+
+\begin{mainthm}[Grothendieck--Verdier duality]\label{main:B}
+Let \(S\) be a regular base satisfying the hypotheses on \(B\) above, let \(f:X\to S\) be separated of finite type, and let \(K_S\) be an invertible object in \(\SH(S)\). Then \(f^!K_S\) is constructible, and the duality functor
+\[
+  D_X(M) = \Hom_X(M,f^!K_S)
+\]
+restricts to an involutive anti-equivalence of \(\SH_c(X)\). In particular, for every \(M\in\SH_c(X)\), the canonical evaluation morphism \(M\to D_X(D_X(M))\) is an equivalence.
+\end{mainthm}
+
+Theorem~\ref{main:B} is obtained by combining Theorem~\ref{thm:cdual} with Corollary~\ref{cor:cbase}(1) for \(B=S\). Corollary~\ref{cor:cbase}(2) extends both Theorems~\ref{main:A} and~\ref{main:B} to cofiltered limits \(B=\varprojlim B_a\) with affine transition maps and faithfully flat regular projections \(B\to B_a\), such as the spectrum of any field admitting a separating transcendence basis of arbitrary cardinality over an \(F\)-finite field. Outside the \(F\)-finite locus, Corollary~\ref{cor:cthree} and Theorem~\ref{thm:cbounded} establish constructibility of the dualizing object \(f^!K_S\) in dimension at most three without any \(p\)-degree restriction, and in dimension at most \(d\) assuming \(F\)-finiteness only at singular points of the reduction in residue characteristics below a dimension-dependent threshold \(p_0(d)\). Whether condition~\textup{(G)} holds over every finite-dimensional quasi-excellent base without \(F\)-finiteness remains open here (see Proposition~\ref{prop:cfield} and the discussion following Theorem~\ref{thm:cbounded}).
+
+Our second application concerns Voevodsky's effective slice filtration on homotopy algebraic \(K\)-theory \(\KGL\). For a scheme \(X\) and \(n\in\Z\), write \(f_n\KGL_X\) for the \(n\)th effective cover of \(\KGL_X\) in \(\SH(X)\) and
+\[
+  \Fil_{\A^1}^n \KH(X) = \Map_{\SH(X)}(\one_X, f_n\KGL_X)
+\]
+for the resulting \(\A^1\)-invariant motivic filtration on \(\KH(X)\).
+
+\begin{mainthm}[Filtered d\'evissage]\label{main:C}
+Let \(i:Z\hookrightarrow X\) be a regular closed immersion of pure codimension \(c\) between regular Noetherian schemes. Then there is a canonical equivalence of \(\Z\)-indexed towers in \(\SH(Z)\),
+\[
+  \bigl(f_{n-c}\KGL_Z\bigr)_{n\in\Z}
+  \xrightarrow{\ \sim\ }
+  \bigl(i^! f_n\KGL_X\bigr)_{n\in\Z}.
+\]
+Setting \(U=X\setminus Z\) with open immersion \(j:U\hookrightarrow X\), the resulting fiber sequence of filtered spectra has \(n\)th stage
+\[
+  \Fil^{n-c}_{\A^1}\KH(Z)
+  \xrightarrow{\ i_*\ }
+  \Fil^n_{\A^1}\KH(X)
+  \xrightarrow{\ j^*\ }
+  \Fil^n_{\A^1}\KH(U).
+\]
+On these regular schemes \(\KH\simeq K\), and passing to the underlying spectra recovers Quillen's d\'evissage and localization fiber sequence for algebraic \(K\)-theory.
+\end{mainthm}
+
+In Section~\ref{sec:filtered}, Theorem~\ref{thm:k-filtered} proves the sharper conditional result that purity for the entire tower \((f_n\KGL_X)_{n\in\Z}\) is in fact \emph{equivalent} to purity for its zeroth slice \(\HZ_X\), and constructs the tower equivalence from the fundamental class and the connective \(K\)-theory Thom isomorphism. Corollary~\ref{cor:k-local} then deduces the filtered localization sequence and identifies its associated graded Gysin maps and underlying pushforward. Applying \cite[Theorem~A]{FY26} yields Theorem~\ref{main:C} for every regular Noetherian pair with no \(F\)-finiteness assumption; Theorem~\ref{thm:k-filtered} and Corollary~\ref{cor:k-local} also hold unconditionally (independently of \textup{(LR)}) over a field \cite[Theorem~C.1]{cDFJK} and for the closed point of a mixed-characteristic discrete valuation ring \cite[Proposition~8.3, Corollary~8.4]{fsTrait}. At the end of Section~\ref{sec:filtered}, we compare \(\Fil^\bullet_{\A^1}\KH\) with Taylor's Borel--Moore filtration \cite{kTaylor} and with the non-\(\A^1\)-invariant motivic filtration \(\Fil^\bullet_{\mathrm{mot}}K\) of Elmanto--Morrow and Bouis \cite{kEM,kBouis}.
+
+Our third application addresses Voevodsky's coefficient conjecture for algebraic cobordism \cite[Conjecture~1]{voeICM}. For a regular Noetherian local ring \(R\) with \(S=\Spec R\), the universal formal group law on the oriented spectrum \(\MGL_S\) defines a canonical graded ring homomorphism from the Lazard ring \(L_*=\bigoplus_{n\ge 0} L_n\) (with \(L_n\) in weight \(n\)) to the diagonal homotopy groups of \(\MGL_S\):
+\[
+  \lambda_R : L_* \longrightarrow \bigoplus_{n\in\Z} \pi_{2n,n}\MGL_S.
+\]
+Here negative degrees \(n<0\) are included; since \(L_n=0\) for \(n<0\), surjectivity of \(\lambda_R\) requires in particular that \(\pi_{-2r,-r}\MGL_S=0\) for every \(r>0\).
+
+\begin{mainthm}[Algebraic cobordism coefficients]\label{main:D}
+Let \(R\) be a regular Noetherian local ring and set \(S=\Spec R\). Then the orientation map
+\[
+  \lambda_R : L_* \longrightarrow \bigoplus_{n\in\Z} \pi_{2n,n}\MGL_S
+\]
+is an isomorphism of graded rings if and only if \(\CH^r(R)=0\) for every \(r>0\). More precisely, for each \(r>0\), the additive orientation \(\MGL_S\to\HZ_S\) induces a canonical surjection
+\[
+  \pi_{-2r,-r}\MGL_S \twoheadrightarrow \CH^r(R).
+\]
+In particular, \(\lambda_R\) is an integral isomorphism for every regular Noetherian local ring of dimension at most three, including every ramified regular local ring in this range.
+\end{mainthm}
+
+In Section~\ref{sec:cobordism}, Lemma~\ref{lem:mchow} and Theorem~\ref{thm:mcriterion} establish this criterion conditionally on \emph{point purity} for \(\HZ\) at the closed points \(\Spec\kappa(x)\hookrightarrow\Spec\mathcal{O}_{S,x}\) (\(x\in S\))---identifying \(\CH^r(R)\) with \(H^{2r,r}(S)\) without invoking Gersten's conjecture, and analyzing the \(\MGL\)-slice spectral sequence via Bachmann--Hopkins \cite{mBH} and Chen's convergence bound \cite{mChen}. Combining Theorem~\ref{thm:mcriterion} with \cite[Theorem~A]{FY26} yields Theorem~\ref{main:D} for every regular Noetherian local ring without any \(F\)-finiteness assumption, and Corollary~\ref{cor:mcases} verifies the low-dimensional vanishings together with the following four-dimensional cases.
+
+\begin{maincor}[Dimension four]\label{main:four}
+The orientation map \(\lambda_R\) is an integral isomorphism if \(R\) is a complete regular local ring of dimension four, or if \(R=A^h\) is the henselization of a four-dimensional ramified regular local ring \(A\) essentially of finite type over an excellent discrete valuation ring.
+\end{maincor}
+
+For the remaining ramified regular local rings in dimension four and above, the sole remaining obstruction is the Claborn--Fossum problem asking whether \(\CH^r(R)=0\) for all \(r>0\). By Corollary~\ref{cor:arithmetic-reduction}, it suffices to verify this vanishing for ramified regular local rings essentially of finite type over \(\Z_{(p)}\), for every prime \(p\).
+
+\subsection{Resolution, absolute purity, and conventions}\label{subsec:inputs}
+
+To make the paper self-contained for readers in motivic homotopy theory who may not specialize in absolute purity, we briefly recall the purity transformation, the resolution and purity inputs, and the standing conventions used throughout.
+
+\subsubsection*{Fundamental classes and the purity transformation}
+Let \(f:Z\to X\) be a smoothable local complete intersection (lci) morphism between Noetherian schemes---for example, a smooth morphism or a closed immersion \(i:Z\hookrightarrow X\) between regular Noetherian schemes---and let \(T_f\in K_0(Z)\) be its virtual tangent bundle. For a regular closed immersion \(i:Z\hookrightarrow X\) with normal bundle \(N_i\), we have \(T_i=-[N_i]\). The associated Thom spectrum \(\Th_Z(T_f)\in\SH(Z)\) is \(\otimes\)-invertible; for a vector bundle \(V\) of rank \(r\), \(\Th_Z(V)=\Sigma^\infty(V/(V\setminus Z))\) and \(\Th_Z(-V)\) is its \(\otimes\)-inverse.
+
+By the theory of fundamental classes of D\'eglise--Jin--Khan \cite[\S\S3.2--3.3, \S4.3]{kDJK}, every smoothable lci morphism \(f:Z\to X\) carries a canonical fundamental class in \(\SH(Z)\), which induces for every motivic spectrum \(E\in\SH(X)\) a natural \emph{purity transformation}
+\begin{equation}\label{eq:intropur}
+  \pur_f(E) : \Th_Z(T_f)\otimes f^*E \longrightarrow f^!E.
+\end{equation}
+For a regular closed immersion \(i:Z\hookrightarrow X\), \eqref{eq:intropur} takes the form
+\[
+  \pur_i(E) : \Th_Z(-N_i)\otimes i^*E \longrightarrow i^!E.
+\]
+We say that \(E\) satisfies \emph{purity for \(i\)} if \(\pur_i(E)\) is an equivalence. When \(f\) is smooth, \(\pur_f(E)\) is always an equivalence (smooth purity). For a regular closed immersion \(i\) of pure codimension \(c\), if \(E\) is oriented (such as \(\HZ\), \(\KGL\), \(\kgl\), or \(\MGL\)), the Thom isomorphism identifies \(\Th_Z(-N_i)\otimes i^*E\simeq (i^*E)(-c)[-2c]\). Crucially, the purity transformation \eqref{eq:intropur} is natural in \(E\), compatible with composition of smoothable lci morphisms, compatible with transverse base change, and compatible with tensoring by an invertible spectrum \(L\in\SH(X)\) via the projection exchange \(i^*L\otimes i^!E\xrightarrow{\sim} i^!(L\otimes E)\) \cite[Theorem~3.3.2, \S4.3]{kDJK}.
+
+\subsubsection*{The strict log resolution and absolute purity inputs}
+We use the released theorems of the Resolution Lean project \cite{resLean,resLeanLarge,resLeanFFinite}, together with their intermediate results, under their stated hypotheses. Specifically, the strict log resolution input \textup{(LR)} is \cite[Hypothesis~1.1]{FY26}:
+\begin{itemize}
+  \item[\textup{(LR)}] Let \(P\) be an integral excellent Noetherian scheme and let \(D\subset P\) be a nowhere dense closed subset containing the singular locus \(\Sing(P)\). Suppose that every point of \(D\) of positive residue characteristic has an \(F\)-finite residue field. Then there exists a projective birational morphism \(Y\to P\), restricting to an isomorphism over \(P\setminus D\), such that \(Y\) is regular and the reduced inverse image \((Y\times_P D)_{\red}\) is a strict normal-crossings divisor.
+\end{itemize}
+This existence statement is supplied by the released strict log resolution theorem \cite[\S2, Theorem~A]{resLean}.
+
+Assuming \textup{(LR)}, our earlier paper \cite{FY26} proves integral absolute purity for both motivic cohomology and the motivic sphere:
+\begin{itemize}
+  \item \cite[Theorem~A]{FY26} proves that \(\pur_i(\HZ_X):\Th_Z(-N_i)\otimes\HZ_Z\to i^!\HZ_X\) is an equivalence for every closed immersion \(i:Z\hookrightarrow X\) between regular Noetherian schemes.
+  \item \cite[Proposition~4.1]{FY26} reduces integral sphere purity in mixed characteristic \((0,2)\) to the \(\eta\)-completeness of the mod-\(2\) motivic Moore spectrum \(M_T=\one_T/2\) on separated finite-type \(\Z_{(2)}\)-schemes, which is proved under the characteristic-\(2\) case of \textup{(LR)} in \cite[Theorem~6.3]{FY26}. Combining this with Jin's purity theorem away from the residue characteristic \cite[Theorem~1.4]{jinaway} and equal-characteristic purity \cite[Theorem~C.1]{cDFJK}, \cite[Theorem~B]{FY26} establishes that
+  \[
+    \pur_i(\one_X) : \Th_Z(-N_i) \xrightarrow{\ \sim\ } i^!\one_X
+  \]
+  is an equivalence for every closed immersion \(i:Z\hookrightarrow X\) between regular Noetherian schemes.
+\end{itemize}
+
+It is worth emphasizing the distinction between the two ways \textup{(LR)} enters this paper. In \cite{FY26}, \textup{(LR)} is applied only to auxiliary arithmetic models over \(\Z_{(p)}\) whose positive-characteristic residue fields are finite (hence automatically \(F\)-finite); approximation then removes all residue-field assumptions, so \cite[Theorems~A and~B]{FY26} hold for \emph{arbitrary} regular Noetherian pairs with unrestricted residue fields and arbitrary Krull dimension. In particular, the pair purity used in Theorem~\ref{main:C} (Theorem~\ref{thm:k-filtered}) and the point purities used in Theorem~\ref{main:D} (Theorem~\ref{thm:mcriterion}) hold without any \(F\)-finiteness assumption. By contrast, Theorems~\ref{main:A} and~\ref{main:B} apply \textup{(LR)} a second time directly to finite-type schemes over the base \(B\) to construct regular modifications, which is why those two theorems impose \(F\)-finiteness on the positive-characteristic residue fields of \(B\).
+
+\subsubsection*{Notation and conventions}
+All schemes are assumed qcqs, and in fact Noetherian throughout Sections~\ref{sec:construct}--\ref{sec:cobordism}. For a motivic spectrum \(E\in\SH(T)\) and integers \(a,q\in\Z\), we write
+\[
+  E(q)[a] = \Sigma^{a,q}E, \qquad \pi_{a,q}E = [\one_T(q)[a],E]_{\SH(T)},
+\]
+where \([A,B]_{\SH(T)}=\pi_0\Map_{\SH(T)}(A,B)\) denotes homotopy classes of morphisms in \(\SH(T)\), and \(\Map_{\SH(T)}(-,-)\) denotes the mapping spectrum. We write \(\HZ_X\in\SH(X)\) for the integral \(\A^1\)-invariant motivic cohomology spectrum of Bachmann--Elmanto--Morrow \cite{kBEM}, and set
+\[
+  H^{a,b}(S) = [\one_S,\HZ_S(b)[a]]_{\SH(S)} = \pi_{-a,-b}\HZ_S.
+\]
+All coefficients are integral unless explicitly localized or rationalized. By a \emph{thick subcategory} of a stable \(\infty\)-category (or triangulated category), we mean a full stable subcategory closed under shifts, finite cofibers (equivalently finite fibers), and retracts.
+
+\section{Regular modifications and the six operations}\label{sec:construct}
+
+Fix a finite-dimensional quasi-excellent Noetherian base scheme \(B\). Throughout this section, unless otherwise stated, all schemes are assumed to be of finite type over \(B\). For each such scheme \(T\), recall that \(\SH(T)\) is compactly generated by the smooth Tate objects \(u_\sharp\one_V(m)\), where \(u:V\to T\) is smooth separated of finite type and \(m\in\Z\). Accordingly, the subcategory \(\SH_c(T)\) of constructible (equivalently compact) spectra is the thick subcategory of \(\SH(T)\) generated by these objects \cite[\S4.2]{cCD}.
+
+To decouple the geometric resolution input from the formal six-functor arguments, consider the following three conditions on the category of finite-type \(B\)-schemes:
+\begin{itemize}
+  \item[\textup{(R)}] Every integral scheme of finite type over \(B\) admits a proper birational modification \(Y\to V\) with \(Y\) regular and integral.
+  \item[\textup{(P)}] For every closed immersion \(i:Z\hookrightarrow W\) of regular schemes of finite type over \(B\), the fundamental-class purity morphism \(\pur_i(\one_W):\Th_Z(-N_i)\to i^!\one_W\) is an equivalence.
+  \item[\textup{(G)}] For every finite-type \(B\)-scheme \(T\), the objects \(p_*L\), where \(p:Y\to T\) is proper, \(Y\) is regular, and \(L\in\SH(Y)\) is \(\otimes\)-invertible, thickly generate \(\SH_c(T)\).
+\end{itemize}
+Under the standing resolution and purity inputs \textup{(LR)} and \cite[Theorem~B]{FY26}, condition~\textup{(P)} holds unconditionally for every Noetherian base \(B\). Below, we prove that \(\textup{(R)}\Rightarrow\textup{(G)}\) (Lemma~\ref{lem:creggen}), and then deduce Grothendieck--Verdier biduality (Theorem~\ref{thm:cdual}) and constructibility of all six operations (Theorem~\ref{thm:coperations}) solely from \textup{(P)} and \textup{(G)}. This isolates \textup{(G)} as the exact generation input needed over an arbitrary quasi-excellent base.
+
+The strategy of deducing finiteness and duality from regular generation goes back to Bondarko--D\'eglise \cite[2.4.1(i), Corollary~2.4.8, Theorem~2.4.9]{cBD}, whose alternatives in~2.4.1 incorporate coefficient inversions for alteration arguments. D\'eglise--Fasel--Jin--Khan prove the rational and minus-part analogues over arbitrary quasi-excellent schemes and allow an arbitrary invertible dualizing coefficient \cite[Propositions~3.3--3.4]{cDFJK}. We present the integral birational argument explicitly to pinpoint exactly where integral sphere purity~\textup{(P)} enters and to avoid any dimension-function assumption on \(B\).
+
+\begin{lemma}\label{lem:creggen}
+Assume condition~\textup{(R)}. Then for every finite-type \(B\)-scheme \(T\), the category \(\SH_c(T)\) is thickly generated by the objects \(p_*\one_Y(m)\), where \(p:Y\to T\) is proper, \(Y\) is regular, and \(m\in\Z\). In particular, condition~\textup{(G)} holds.
+\end{lemma}
+
+\begin{proof}
+We proceed in four steps: first recalling the elementary constructibility facts, then establishing membership for proper schemes by Noetherian induction, next passing to arbitrary separated finite-type schemes via compactification, and finally treating the smooth generators via smooth purity.
+
+\emph{Step 1: Elementary constructibility and localization.}
+By the elementary constructibility results of Cisinski--D\'eglise \cite[\S4.2, in particular Corollary~4.2.12]{cCD}---which do not rely on absolute purity or finiteness for \(f_*\)---the functors \(a^*\), \(\otimes\), and \(a_!\) (for \(a\) separated of finite type) preserve constructibility. Since \(p_*=p_!\) for proper \(p\), every object \(p_*\one_Y(m)\) (and more generally every \(p_*L\) with \(L\) invertible, as invertible objects are dualizable and hence compact) belongs to \(\SH_c(T)\).
+
+Let \(\mathcal{C}\subset\SH_c(T)\) be the thick subcategory generated by all \(p_*\one_Y(m)\) with \(p:Y\to T\) proper, \(Y\) regular, and \(m\in\Z\). Notice that \(\mathcal{C}\) is stable under Tate twists \((m)\) for all \(m\in\Z\). For any separated finite-type morphism \(a:V\to T\), set \(M(V/T)=a_!\one_V\). Given an open immersion \(j:U\hookrightarrow V\) with complementary reduced closed subscheme \(i:F\hookrightarrow V\), applying \(a_!\) to the localization cofiber sequence \(j_!j^*\one_V\to\one_V\to i_*i^*\one_V\) (and using \(i_*=i_!\)) yields a cofiber sequence
+\begin{equation}\label{eq:loc-motive}
+  M(U/T) \longrightarrow M(V/T) \longrightarrow M(F/T).
+\end{equation}
+Taking \(U=\emptyset\) and \(F=V_{\red}\) gives the nil-invariance equivalence \(M(V/T)\simeq M(V_{\red}/T)\).
+
+\emph{Step 2: Proper schemes over \(T\).}
+We show that \(M(V/T)\in\mathcal{C}\) for every proper \(T\)-scheme \(V\) by induction on \(\dim V\) (note that \(\dim V<\infty\) because \(V\) is of finite type over the finite-dimensional Noetherian scheme \(B\)). If \(V=\emptyset\), then \(M(\emptyset/T)=0\in\mathcal{C}\).
+
+Now let \(V\to T\) be proper and nonempty. By nil-invariance we may assume \(V\) is reduced. Let \(V_1,\dots,V_r\) be its finitely many irreducible components, each endowed with its reduced induced scheme structure so that \(V_\alpha\) is integral and proper over \(T\). Applying~\textup{(R)} to each \(V_\alpha\), we obtain a proper birational modification \(V'_\alpha\to V_\alpha\) with \(V'_\alpha\) regular and integral. Form their disjoint union
+\[
+  \pi : V' = \bigsqcup_{\alpha=1}^r V'_\alpha \longrightarrow V.
+\]
+Then \(V'\) is regular and proper over \(T\), so \(M(V'/T)\in\mathcal{C}\).
+
+Choose a dense open subscheme \(U\subset V\) disjoint from all pairwise intersections \(V_\alpha\cap V_\beta\) (\(\alpha\neq\beta\)) and over which each \(V'_\alpha\to V_\alpha\) is an isomorphism. Then \(U'=\pi^{-1}(U)\subset V'\) maps isomorphically onto \(U\) and is dense in every component \(V'_\alpha\). Let \(F=(V\setminus U)_{\red}\) and \(F'=(V'\setminus U')_{\red}\) be the reduced complements; both are proper over \(T\). Because \(U\) is dense in \(V\), \(F\) contains no generic point of \(V\), so \(\dim F<\dim V\). Likewise, \(U'\) is dense in \(V'\), so \(\dim F'<\dim V'=\max_\alpha\dim V'_\alpha\). For each birational finite-type morphism \(V'_\alpha\to V_\alpha\) of integral Noetherian schemes, the transcendence degree of the function field extension is zero, so the dimension inequality \cite[Tag~02IJ]{cStacks} yields
+\[
+  \dim \mathcal{O}_{V'_\alpha,y} \le \dim\mathcal{O}_{V_\alpha,x} - \trdeg_{\kappa(x)}\kappa(y) \le \dim V_\alpha
+\]
+for every \(y\in V'_\alpha\) with image \(x\in V_\alpha\). Hence \(\dim F'<\dim V'\le\dim V\).
+
+By the induction hypothesis, both \(M(F/T)\) and \(M(F'/T)\) lie in \(\mathcal{C}\) (including the case \(\dim V=0\), where \(F=F'=\emptyset\)). Applying \eqref{eq:loc-motive} to \(U'\subset V'\) gives \(M(U'/T)\in\mathcal{C}\) since \(M(V'/T)\) and \(M(F'/T)\) belong to \(\mathcal{C}\). Since \(U'\xrightarrow{\sim} U\), we have \(M(U/T)\simeq M(U'/T)\in\mathcal{C}\). Applying \eqref{eq:loc-motive} to \(U\subset V\) now forces \(M(V/T)\in\mathcal{C}\).
+
+\emph{Step 3: General separated finite-type schemes over \(T\).}
+Let \(a:V\to T\) be separated of finite type. Since \(T\) is Noetherian (hence qcqs), Nagata's compactification theorem \cite[Tag~0F41]{cStacks} factors \(a\) as an open immersion \(V\hookrightarrow\overline{V}\) followed by a proper morphism \(\overline{V}\to T\). Let \(\partial V=(\overline{V}\setminus V)_{\red}\), which is proper over \(T\). By Step~2, both \(M(\overline{V}/T)\) and \(M(\partial V/T)\) lie in \(\mathcal{C}\), so \eqref{eq:loc-motive} yields \(M(V/T)\in\mathcal{C}\). By the projection formula for \(a_!\) and the Tate-twist stability of \(\mathcal{C}\), we obtain \(a_!\one_V(m)\simeq M(V/T)(m)\in\mathcal{C}\) for all \(m\in\Z\).
+
+\emph{Step 4: Smooth compact generators and conclusion.}
+Let \(u:V\to T\) be smooth separated of finite type and \(m\in\Z\). Smooth purity gives an equivalence \(u_\sharp\one_V(m)\simeq u_!\bigl(\Th_V(T_u)(m)\bigr)\). Since \(V\) is Noetherian, its relative tangent bundle \(T_u\) is trivialized on a finite Zariski open cover \(U_1,\dots,U_k\) of \(V\). Setting \(W_s=\bigcup_{r=1}^s U_r\) and passing to the locally closed strata \(V_s=(W_s\setminus W_{s-1})_{\red}\) (and decomposing each Noetherian stratum into its finitely many connected components), we obtain a finite stratification of \(V\) by locally closed subschemes \(V_\beta\) on which \(T_u|_{V_\beta}\) is trivial of constant rank \(d_\beta\). On each stratum, \(\Th_{V_\beta}(T_u|_{V_\beta})\simeq\one_{V_\beta}(d_\beta)[2d_\beta]\). Iterating the localization cofiber sequences for the open-closed decompositions \(W_{s-1}\hookrightarrow W_s\hookleftarrow V_s\) expresses \(u_\sharp\one_V(m)\) in the thick closure of the objects \((u|_{V_\beta})_!\one_{V_\beta}(m+d_\beta)[2d_\beta]\), all of which lie in \(\mathcal{C}\) by Step~3.
+
+Hence \(\mathcal{C}\) contains all compact generators of \(\SH(T)\), so \(\mathcal{C}=\SH_c(T)\). Finally, since the family \(\{p_*L\}\) of~\textup{(G)} contains \(\{p_*\one_Y(m)\}\) and is contained in \(\SH_c(T)\) by Step~1, its thick closure is also \(\SH_c(T)\), establishing~\textup{(G)}.
+\end{proof}
+
+We now show that, assuming sphere purity~\textup{(P)}, regular generation~\textup{(G)} implies Grothendieck--Verdier biduality with respect to any invertible coefficient on a regular base.
+
+\begin{theorem}\label{thm:cdual}
+Assume condition~\textup{(P)}. Let \(g:T\to S\) be a separated morphism of finite type between finite-type \(B\)-schemes with \(S\) regular, and let \(K\in\SH(S)\) be invertible. Suppose that the objects \(p_*L\) of~\textup{(G)} thickly generate \(\SH_c(T)\), and set \(K_T=g^!K\). Then \(K_T\) is constructible, and the functor
+\[
+  D_T(A) = \Hom_T(A,K_T)
+\]
+restricts to an involutive anti-equivalence of \(\SH_c(T)\) with canonical biduality equivalence \(\id\xrightarrow{\sim} D_T\circ D_T\).
+\end{theorem}
+
+\begin{proof}
+We first use~\textup{(P)} to show that \(h^!K\) is invertible for maps between regular schemes, then establish compatibility of \(D_T\) and biduality with proper pushforward, and finally conclude by thick generation.
+
+\emph{Step 1: Invertibility of \(h^!K\) between regular schemes.}
+Let \(h:Y\to S\) be any separated finite-type morphism with \(Y\) regular. We claim that \(h^!K\) is invertible in \(\SH(Y)\) (and hence compact, since tensoring with its inverse preserves colimits and \(\one_Y\) is compact). By Zariski descent for the symmetric monoidal \(\infty\)-category \(\SH(-)\), invertibility is Zariski local on \(Y\), so we may choose affine opens \(S_0\subset S\) and \(Y_0\subset h^{-1}(S_0)\). Since \(h_0=h|_{Y_0}:Y_0\to S_0\) is an affine morphism of finite type, it factors as a closed immersion \(i:Y_0\hookrightarrow\A^n_{S_0}\) followed by the smooth projection \(s:\A^n_{S_0}\to S_0\). Because both \(Y_0\) and \(\A^n_{S_0}\) are regular, \(i\) is a regular closed immersion.
+
+Smooth purity gives \(s^!(K|_{S_0})\simeq\Th(T_s)\otimes s^*(K|_{S_0})\), which is invertible on \(\A^n_{S_0}\). Now, for any invertible object \(L\in\SH(\A^n_{S_0})\), the canonical exchange map \(i^*L\otimes i^!\one\to i^!L\) is an equivalence: indeed, for every \(M\in\SH(Y_0)\), dualizability of \(L\) and the projection formula for \(i_*=i_!\) yield natural equivalences
+\begin{align*}
+  \Map_{Y_0}(M,i^!L)
+  &\simeq \Map_{\A^n_{S_0}}(i_!M\otimes L^{-1},\one)
+   \simeq \Map_{\A^n_{S_0}}\bigl(i_!(M\otimes i^*L^{-1}),\one\bigr) \\
+  &\simeq \Map_{Y_0}(M\otimes i^*L^{-1},i^!\one)
+   \simeq \Map_{Y_0}(M,i^*L\otimes i^!\one).
+\end{align*}
+Applying this to \(L=s^!(K|_{S_0})\) and invoking sphere purity~\textup{(P)} to identify \(i^!\one_{\A^n_{S_0}}\simeq\Th_{Y_0}(-N_i)\), we obtain
+\[
+  (h^!K)|_{Y_0} \simeq i^!s^!(K|_{S_0}) \simeq \Th_{Y_0}(-N_i)\otimes i^*\Th(T_s)\otimes h_0^*(K|_{S_0}),
+\]
+a tensor product of invertible objects, hence invertible. (When \(h\) is globally smoothable, this agrees with the canonical identification \(\Th_Y(T_h)\otimes h^*K\) by composition of fundamental classes \cite[Theorem~3.3.2, \S4.3]{kDJK}.)
+
+\emph{Step 2: Compatibility of duality and biduality with proper pushforward.}
+Let \(p:Y\to T\) be a proper morphism, and define \(D_Y(A)=\Hom_Y(A,(gp)^!K)\) on \(\SH(Y)\). Using \(p_*=p_!\) and \(p^!K_T\simeq (gp)^!K\), we obtain a natural equivalence
+\begin{equation}\label{eq:dual-proper}
+  D_T(p_*A) \simeq p_*D_Y(A)
+\end{equation}
+for every \(A\in\SH(Y)\). Indeed, for any test object \(H\in\SH(T)\), the tensor--Hom adjunction, the projection formula for \(p_!\), and the adjunctions \(p_!\dashv p^!\) and \(p^*\dashv p_*\) give
+\begin{align*}
+  \Map_T\bigl(H,D_T(p_*A)\bigr)
+  &\simeq \Map_T(H\otimes p_!A, K_T)
+   \simeq \Map_T\bigl(p_!(p^*H\otimes A), K_T\bigr) \\
+  &\simeq \Map_Y(p^*H\otimes A, p^!K_T)
+   \simeq \Map_Y\bigl(p^*H, D_Y(A)\bigr)
+   \simeq \Map_T\bigl(H, p_*D_Y(A)\bigr).
+\end{align*}
+
+Applying \eqref{eq:dual-proper} twice yields \(D_T(D_T(p_*A))\simeq D_T(p_*D_Y(A))\simeq p_*D_Y(D_Y(A))\). We claim that, under this composite equivalence, the canonical evaluation map \(\mathrm{ev}_{p_*A}:p_*A\to D_T(D_T(p_*A))\) identifies with \(p_*(\mathrm{ev}_A):p_*A\to p_*D_Y(D_Y(A))\). By the adjunction \(\otimes\dashv\Hom_T\), it suffices to check that both morphisms transpose to the same pairing \(p_*A\otimes p_*D_Y(A)\to K_T\). Tracing the Yoneda chain above shows that the transpose of \(\mathrm{ev}_{p_*A}\) (precomposed with \(p_*D_Y(A)\xrightarrow{\sim} D_T(p_*A)\)) is the composite
+\begin{multline*}
+  p_!A\otimes p_*D_Y(A)
+  \xleftarrow{\ \sim\ } p_!\bigl(A\otimes p^*p_*D_Y(A)\bigr)
+  \xrightarrow{p_!(\id\otimes\varepsilon_{D_Y(A)})} p_!\bigl(A\otimes D_Y(A)\bigr) \\
+  \xrightarrow{p_!(\mathrm{eval}_Y)} p_!p^!K_T \longrightarrow K_T,
+\end{multline*}
+whereas the transpose of \(p_*(\mathrm{ev}_A)\) (postcomposed with \(p_*D_Y(D_Y(A))\xrightarrow{\sim} D_T(p_*D_Y(A))\)) is the composite
+\begin{multline*}
+  p_*A\otimes p_!D_Y(A)
+  \xleftarrow{\ \sim\ } p_!\bigl(p^*p_*A\otimes D_Y(A)\bigr)
+  \xrightarrow{p_!(\varepsilon_A\otimes\id)} p_!\bigl(A\otimes D_Y(A)\bigr) \\
+  \xrightarrow{p_!(\mathrm{eval}_Y)} p_!p^!K_T \longrightarrow K_T,
+\end{multline*}
+where \(\varepsilon:p^*p_*\to\id\) is the counit of \(p^*\dashv p_*\) and \(\mathrm{eval}_Y:A\otimes D_Y(A)\to p^!K_T\) is the evaluation pairing on \(Y\). Using \(p_!=p_*\) and the projection formula, both initial composites \(p_*A\otimes p_*D_Y(A)\to p_*(A\otimes D_Y(A))\) agree with the symmetric lax monoidal structure map of \(p_*\) (adjoint to \(p^*p_*A\otimes p^*p_*D_Y(A)\xrightarrow{\varepsilon_A\otimes\varepsilon_{D_Y(A)}} A\otimes D_Y(A)\)). Hence the two pairings coincide, verifying that \(\mathrm{ev}_{p_*A}\) corresponds to \(p_*(\mathrm{ev}_A)\).
+
+\emph{Step 3: Thick generation.}
+Consider a generator \(p_*L\) as in~\textup{(G)}, with \(p:Y\to T\) proper, \(Y\) regular, and \(L\in\SH(Y)\) invertible. By Step~1 applied to \(h=gp\), the spectrum \((gp)^!K\) is invertible on \(Y\). Consequently,
+\[
+  D_Y(L) = \Hom_Y\bigl(L,(gp)^!K\bigr) \simeq L^{-1}\otimes (gp)^!K
+\]
+is invertible (hence compact), and the evaluation morphism \(\mathrm{ev}_L:L\to D_Y(D_Y(L))\) is an equivalence. Since proper pushforward preserves compactness, Step~2 implies that \(D_T(p_*L)\simeq p_*D_Y(L)\) is compact and that \(\mathrm{ev}_{p_*L}\simeq p_*(\mathrm{ev}_L)\) is an equivalence.
+
+Because \(D_T\) is an exact functor, the full subcategory of objects \(M\in\SH_c(T)\) such that \(D_T(M)\in\SH_c(T)\) and \(\mathrm{ev}_M:M\to D_T(D_T(M))\) is an equivalence is a thick subcategory of \(\SH_c(T)\). Since it contains the generators~\textup{(G)}, it equals all of \(\SH_c(T)\). Taking \(M=\one_T\in\SH_c(T)\) shows in particular that \(K_T\simeq D_T(\one_T)\) is constructible.
+\end{proof}
+
+Even without assuming condition~\textup{(G)} on \(T\), Steps~1--2 of Theorem~\ref{thm:cdual} yield duality on the regular-generated subcategory, as well as constructibility of \(g^!K\) in dimension at most three over any quasi-excellent base.
+
+\begin{corollary}\label{cor:cthree}
+Assume condition~\textup{(P)}, with \(B\) an arbitrary finite-dimensional quasi-excellent Noetherian base. Let \(g:T\to S\) be separated of finite type with \(S\) regular, and let \(K\in\SH(S)\) be invertible.
+\begin{enumerate}
+  \item The functor \(D_T=\Hom_T(-,g^!K)\) restricts to an involutive anti-equivalence on the thick subcategory \(\mathcal{C}_{\mathrm{reg}}(T)\subset\SH_c(T)\) generated by all \(p_*L\) with \(p:Y\to T\) proper, \(Y\) regular, and \(L\in\SH(Y)\) invertible.
+  \item If \(\dim T\le 3\), then \(g^!K\) is constructible, with no restriction on the \(p\)-degrees of the residue fields of \(T\) or \(B\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~(1), Steps~1 and~2 of the proof of Theorem~\ref{thm:cdual} use only~\textup{(P)} and show that \(D_T(p_*L)\simeq p_*(L^{-1}\otimes (gp)^!K)\), which again belongs to the defining family of \(\mathcal{C}_{\mathrm{reg}}(T)\), with evaluation invertible on each generator. Closure under shifts, finite cofibers, and retracts proves~(1).
+
+For~(2), observe first that constructibility (compactness) on a quasi-compact scheme \(T\) is Zariski local: for any finite open cover \(T=\bigcup_a T_a\), Zariski descent expresses \(\Map_T(E,-)\) as a finite limit of the mapping spectra \(\Map_{T_{a_1}\cap\cdots\cap T_{a_k}}(E|_{T_{a_1}\cap\cdots\cap T_{a_k}},-)\), and finite limits of spectra commute with filtered colimits (this avoids any dependence on finiteness for open pushforwards). Thus we may check constructibility of \(g^!K\) after restricting to an affine open immersion \(j:T_0\hookrightarrow T\). Since open immersions are \'etale, \(j^*(g^!K)\simeq j^!g^!K\simeq (gj)^!K\).
+
+Now execute the proper-scheme induction of Lemma~\ref{lem:creggen} (Step~2) starting with \(V=T_0\) proper over itself. Because \(T_0\) is affine (hence separated), every scheme proper over \(T_0\) occurring during the induction is separated, quasi-excellent, and of dimension at most three. Each of its reduced irreducible components therefore admits a proper birational regular modification by Cossart--Piltant \cite[Theorem~1.1]{cCP}. The induction shows that \(\one_{T_0}=(\id_{T_0})_*\one_{T_0}\in\mathcal{C}_{\mathrm{reg}}(T_0)\). By~(1) applied to \(T_0\to S\), its dual \((gj)^!K\simeq D_{T_0}(\one_{T_0})\) lies in \(\mathcal{C}_{\mathrm{reg}}(T_0)\subset\SH_c(T_0)\). Hence \(g^!K\) is constructible.
+\end{proof}
+
+We now deduce constructibility for the remaining four operations from~\textup{(P)} and~\textup{(G)}.
+
+\begin{theorem}\label{thm:coperations}
+Assume conditions~\textup{(P)} and~\textup{(G)}. On the category of finite-type \(B\)-schemes, the functors \(f^*\) (for any morphism), \(f_!\) and \(f^!\) (for any separated finite-type morphism), \(f_*\) (for any finite-type morphism, possibly nonseparated), as well as \(\otimes\) and \(\Hom_T\) on each fiber \(\SH(T)\), all preserve constructible spectra.
+\end{theorem}
+
+\begin{proof}
+Constructibility for \(f^*\), \(f_!\), and \(\otimes\) is elementary \cite[\S4.2, Corollary~4.2.12]{cCD}, as already used in Lemma~\ref{lem:creggen}. We establish the remaining three assertions in turn.
+
+\emph{Step 1: Extraordinary pullback \(f^!\).}
+Let \(f:X\to T\) be separated of finite type. Since \(f^!\) is exact and \(\SH_c(X)\) is thick, by~\textup{(G)} it suffices to show that \(f^!(p_*L)\in\SH_c(X)\) for every proper morphism \(p:Y\to T\) with \(Y\) regular and \(L\in\SH(Y)\) invertible. Form the Cartesian square
+\[
+  \begin{CD}
+    X\times_T Y @>{h}>> Y \\
+    @V{q}VV @VV{p}V \\
+    X @>{f}>> T.
+  \end{CD}
+\]
+Here \(q\) is proper and \(h\) is separated of finite type. Proper base change \(p^*f_!\simeq h_!q^*\) passes to right adjoints (using \(p_*=p_!\) and \(q_*=q_!\)) to give an exceptional base-change equivalence
+\[
+  f^!p_*L \simeq q_*h^!L.
+\]
+(Explicitly, for any \(M\in\SH(X)\), \(\Map_X(M,f^!p_*L)\simeq\Map_T(f_!M,p_*L)\simeq\Map_Y(p^*f_!M,L)\simeq\Map_Y(h_!q^*M,L)\simeq\Map_{X\times_T Y}(q^*M,h^!L)\simeq\Map_X(M,q_*h^!L)\).) Applying Theorem~\ref{thm:cdual} to \(h:X\times_T Y\to Y\) (since \(Y\) is regular, \(L\) is invertible, and~\textup{(G)} holds on \(X\times_T Y\)) shows that \(h^!L\in\SH_c(X\times_T Y)\). As \(q\) is proper, \(q_*=q_!\) preserves constructibility, so \(f^!p_*L\in\SH_c(X)\).
+
+\emph{Step 2: Internal Hom.}
+Fix a finite-type \(B\)-scheme \(T\) and \(M\in\SH_c(T)\). Because \(\Hom_T(M,-)\) is exact, by~\textup{(G)} it suffices to test the second variable on a generator \(p_*L\) with \(p:Y\to T\) proper, \(Y\) regular, and \(L\in\SH(Y)\) invertible. Closed adjunction (from \(p^*(-\otimes M)\simeq p^*(-)\otimes p^*M\)) yields
+\[
+  \Hom_T(M,p_*L) \simeq p_*\Hom_Y(p^*M,L).
+\]
+Since \(p^*M\in\SH_c(Y)\) and \(Y\) is regular with \(L\) invertible, Theorem~\ref{thm:cdual} applied to \(\id_Y:Y\to Y\) shows that \(\Hom_Y(p^*M,L)\in\SH_c(Y)\). Properness of \(p\) then implies \(\Hom_T(M,p_*L)\in\SH_c(T)\).
+
+\emph{Step 3: Ordinary pushforward \(f_*\).}
+We first treat an open immersion \(j:U\hookrightarrow X\) with complementary reduced closed subscheme \(i:Z\hookrightarrow X\). For any \(A\in\SH_c(U)\), applying the right localization cofiber sequence \(i_*i^!E\to E\to j_*j^*E\) to \(E=j_!A\) and using \(j^*j_!A\simeq A\) gives a cofiber sequence
+\[
+  i_*i^!j_!A \longrightarrow j_!A \longrightarrow j_*A.
+\]
+Here \(j_!A\in\SH_c(X)\), \(i^!(j_!A)\in\SH_c(Z)\) by Step~1 (as \(i\) is separated of finite type), and \(i_*=i_!\) preserves constructibility. Hence \(j_*A\in\SH_c(X)\).
+
+Next, let \(f:X\to T\) be separated of finite type. By Nagata compactification \cite[Tag~0F41]{cStacks}, \(f\) factors as \(p\circ j\) with \(j\) an open immersion and \(p\) proper. Both \(j_*\) (just proved) and \(p_*=p_!\) preserve constructibility, so \(f_*\simeq p_*j_*\) preserves constructibility.
+
+Finally, let \(f:X\to T\) be an arbitrary finite-type morphism (possibly nonseparated). As noted in the proof of Corollary~\ref{cor:cthree}, constructibility is Zariski local on \(T\), and open pullback commutes with \(f_*\) by smooth base change. We may therefore replace \(T\) by an affine open subscheme and assume \(T\) is affine. Since \(X\) is Noetherian, choose a finite affine open cover \(X=U_1\cup\cdots\cup U_r\), and set \(V_m=U_1\cup\cdots\cup U_m\) for \(1\le m\le r\). We prove by induction on \(m\) that \((f|_{V_m})_*\) preserves constructibility. For \(m=1\), \(V_1=U_1\to T\) is affine, hence separated of finite type, which is already established. For \(m\ge 2\), write \(V_m=V_{m-1}\cup U_m\) and let \(A\in\SH_c(V_m)\). Zariski descent on \(V_m\) followed by the exact functor \((f|_{V_m})_*\) yields a Mayer--Vietoris fiber sequence
+\[
+  (f|_{V_m})_*A \longrightarrow (f|_{V_{m-1}})_*(A|_{V_{m-1}}) \oplus (f|_{U_m})_*(A|_{U_m}) \longrightarrow (f|_{V_{m-1}\cap U_m})_*(A|_{V_{m-1}\cap U_m}).
+\]
+The first summand of the middle term is constructible by the induction hypothesis. Both \(U_m\) and \(V_{m-1}\cap U_m\) are open subschemes of the affine scheme \(U_m\), hence separated over \(\Spec\Z\) and therefore separated of finite type over \(T\). By the separated case, the remaining two terms are constructible as well, whence \((f|_{V_m})_*A\in\SH_c(T)\). Taking \(m=r\) completes the proof.
+\end{proof}
+
+Combining Lemma~\ref{lem:creggen} with Theorems~\ref{thm:cdual} and~\ref{thm:coperations} now produces concrete families of base schemes over which integral constructibility and Grothendieck--Verdier duality hold; in particular, Corollary~\ref{cor:cbase}(1) proves Theorems~\ref{main:A} and~\ref{main:B}.
+
+\begin{corollary}\label{cor:cbase}
+Under the strict log resolution input \textup{(LR)} and \cite[Theorem~B]{FY26}, Theorems~\ref{thm:cdual} and~\ref{thm:coperations} hold for a finite-dimensional quasi-excellent Noetherian base \(B\) in each of the following cases:
+\begin{enumerate}
+  \item every residue field of \(B\) of positive characteristic is \(F\)-finite;
+  \item \(B=\varprojlim B_a\) is a cofiltered limit with affine transition maps of finite-dimensional quasi-excellent Noetherian schemes \(B_a\) satisfying~\textup{(1)}, such that every projection \(B\to B_a\) is faithfully flat and regular.
+\end{enumerate}
+In particular, \textup{(2)} includes \(B=\Spec k\) whenever \(k\) is a field of characteristic \(p>0\) admitting a separating transcendence basis of arbitrary cardinality over an \(F\)-finite subfield.
+\end{corollary}
+
+\begin{proof}
+In both cases, condition~\textup{(P)} holds by \cite[Theorem~B]{FY26}, so by Lemma~\ref{lem:creggen} it suffices to verify condition~\textup{(R)} over \(B\).
+
+\emph{Case~(1): \(F\)-finite positive-characteristic residue fields.}
+Let \(V\) be an integral scheme of finite type over \(B\), and let \(\nu:P\to V\) be its normalization. Because quasi-excellent rings are Nagata and quasi-excellence is preserved by finite-type morphisms \cite[Tags~07QV, 07QU]{cStacks}, the normalization \(\nu\) is finite and \(P\) is quasi-excellent and integral. Moreover, each local ring of \(P\) is a normal quasi-excellent local ring, so its completion is normal \cite[Tag~0C23]{cStacks} and hence an integral domain (in particular equidimensional). By Ratliff's formal catenarity criterion \cite[Tag~0AW6]{cStacks}, every local ring of \(P\) is universally catenary, so \(P\) is in fact \emph{excellent}. Since \(P\to B\) is of finite type, every positive-characteristic residue field of \(P\) is finitely generated over a residue field of \(B\) and therefore remains \(F\)-finite. Applying \textup{(LR)} to \(P\) with closed boundary \(D=\Sing(P)_{\red}\) produces a projective birational morphism \(Y\to P\) with \(Y\) regular and integral. Composing with the finite birational morphism \(\nu:P\to V\) yields a proper birational regular modification \(Y\to V\), establishing~\textup{(R)}.
+
+\emph{Case~(2): Faithfully flat regular inverse limits.}
+Let \(V\) be an integral scheme of finite type over \(B\). Because \(B\) is Noetherian, \(V\to B\) is of finite presentation and therefore descends to a morphism \(V_a\to B_a\) of finite presentation for some index \(a\) \cite[Tag~01ZM]{cStacks}, so that \(V\cong V_a\times_{B_a} B\). Since \(B\to B_a\) is faithfully flat, so is \(V\to V_a\); hence \(V_a\) is reduced (the pullback maps on local sections are injective) and irreducible (being the continuous image of \(V\)), i.e., \(V_a\) is integral.
+
+By Case~(1), \(V_a\) admits a proper birational modification \(Y_a\to V_a\) with \(Y_a\) regular and integral. Pull back to \(B\) to form the proper morphism \(Y=Y_a\times_{B_a} B\to V\). Since \(Y_a\to B_a\) is of finite type and \(B\to B_a\) is regular, the base-changed projection \(Y\to Y_a\) is again regular \cite[Tag~07C1]{cStacks} (in particular flat with regular fibers). As \(Y_a\) is regular and \(Y\) is Noetherian, every local ring of \(Y\) is regular by \cite[Tag~031E]{cStacks}. Let \(U_a\subset V_a\) be a dense open subscheme over which \(Y_a\to V_a\) is an isomorphism. By Going Down for the flat morphisms \(V\to V_a\) and \(Y\to Y_a\), the preimages of \(U_a\) remain dense open in \(V\) and in \(Y\), and \(Y\to V\) is an isomorphism over \(U=U_a\times_{V_a} V\). Because \(U\) is a nonempty open subscheme of the integral scheme \(V\), \(U\) is irreducible; hence its closure \(Y\) is irreducible and regular, thus integral. This proves~\textup{(R)} directly on \(B\).
+
+\emph{The field example.}
+Let \(k\) be separable algebraic over \(k_0(T)\), where \(k_0\) is an \(F\)-finite field of characteristic \(p\) and \(T\) is an arbitrary set of indeterminates. Every finite tuple of elements in \(k\) lies inside a finite separable extension \(E\subset k\) of \(k_0(T_0)\) for some finite subset \(T_0\subset T\) (choose \(T_0\) to contain all variables appearing in the coefficients of separable minimal polynomials of the tuple over \(k_0(T)\)). Each such subfield \(E\) is finitely generated over \(k_0\) and hence \(F\)-finite. Moreover, \(k\) is separable algebraic over \(E(T\setminus T_0)\) and the variables in \(T\setminus T_0\) are algebraically independent over \(E\), so \(k/E\) is a separable field extension; hence \(\Spec k\to\Spec E\) is faithfully flat and regular. The family of such subfields \(E\) is directed under inclusion with union \(k\), so \(\Spec k=\varprojlim_E\Spec E\) satisfies~\textup{(2)}.
+\end{proof}
+
+Over quasi-excellent \(\Q\)-schemes, birational resolution~\textup{(R)} is classical and sphere purity~\textup{(P)} follows from equal-characteristic purity \cite[Remark~2.4.2]{cBD}, \cite[Theorem~C.1]{cDFJK}. In positive and mixed characteristic, however, the regularity hypothesis on the projections \(B\to B_a\) in Corollary~\ref{cor:cbase}(2) is essential: the base change of a regular variety along a purely inseparable field extension can become nonreduced. Ordinary Noetherian approximation does not by itself verify~\textup{(R)} over arbitrary finite-dimensional quasi-excellent bases. The next proposition shows that the regular-limit technique of Corollary~\ref{cor:cbase}(2) cannot even exhaust all fields of characteristic \(p\).
+
+\begin{proposition}\label{prop:cfield}
+For every prime \(p\), there exists a field \(K\) of characteristic \(p\) that is not a directed union of \(F\)-finite subfields \(E\subset K\) such that \(K/E\) is separable.
+\end{proposition}
+
+\begin{proof}
+We construct \(K\) as an explicit countable union of rational function fields in which any separable subfield containing two chosen elements must contain infinitely many algebraically independent elements with independent differentials.
+
+\emph{Step 1: Construction of \(K\) and linear independence of differentials.}
+For each \(n\ge 0\), let \(K_n=\F_p(b,t_0,\dots,t_{n-1},x_n)\) be the purely transcendental extension of \(\F_p\) in the displayed \(n+2\) variables. Define field embeddings \(K_n\hookrightarrow K_{n+1}\) fixing \(b,t_0,\dots,t_{n-1}\) and sending
+\[
+  x_n \longmapsto t_n^p + b x_{n+1}^p.
+\]
+Each map is well-defined and injective because \(t_n^p+bx_{n+1}^p\) is transcendental over \(\F_p(b,t_0,\dots,t_{n-1})\) inside \(K_{n+1}\) (setting \(x_{n+1}=0\) reduces a nontrivial polynomial relation to one for \(t_n^p\)). Let \(K=\bigcup_{n\ge 0} K_n\), and write \(\Omega_L=\Omega^1_{L/\F_p}\) for any field \(L\) of characteristic \(p\).
+
+In \(\Omega_{K_m}\), the elements \(db,dt_0,\dots,dt_{m-1},dx_m\) form a \(K_m\)-basis. Under \(K_n\hookrightarrow K_{n+1}\), the differentials \(db,dt_0,\dots,dt_{n-1}\) map to the corresponding basis elements of \(\Omega_{K_{n+1}}\) (while \(dx_n\mapsto x_{n+1}^p\,db\)). Because K\"ahler differentials commute with filtered colimits, any finite \(K\)-linear relation among \(db,dt_0,dt_1,\dots\) in \(\Omega_K\) would already hold in \(\Omega_{K_m}\) for sufficiently large \(m\), which is impossible. Thus \(db,dt_0,dt_1,\dots\) are \(K\)-linearly independent in \(\Omega_K\).
+
+\emph{Step 2: Obstruction to \(F\)-finite separable subfields.}
+Suppose \(E\subseteq K\) is a subfield containing both \(b\) and \(x_0\) such that \(K/E\) is separable. By \cite[Tag~0322]{cStacks}, separability of \(K/E\) implies that the canonical map
+\[
+  K\otimes_E \Omega_E \longrightarrow \Omega_K
+\]
+is injective. We show by induction on \(n\ge 0\) that \(x_n\in E\) and \(t_n\in E\). The base element \(x_0\) lies in \(E\) by assumption. Assume \(x_n\in E\). In \(\Omega_K\), differentiating \(x_n=t_n^p+bx_{n+1}^p\) gives \(dx_n=x_{n+1}^p\,db\). Since \(b,x_n\in E\), both \(db\) and \(dx_n\) lie in \(\Omega_E\), and \(db\neq 0\) in \(\Omega_K\). Injectivity of \(K\otimes_E\Omega_E\to\Omega_K\) implies \(1\otimes dx_n = x_{n+1}^p\otimes db\) in \(K\otimes_E\Omega_E\); expanding \(dx_n\) in an \(E\)-basis of \(\Omega_E\) containing \(db\) forces \(x_{n+1}^p\in E\). Consequently,
+\[
+  t_n^p = x_n - b x_{n+1}^p \in E
+\]
+as well. Because \(K/E\) is separable, \(K\) contains no nontrivial purely inseparable algebraic extension of \(E\), so \(x_{n+1}\in E\) and \(t_n\in E\).
+
+By induction, \(t_n\in E\) for all \(n\ge 0\). Since the differentials \(dt_0,dt_1,\dots\) are linearly independent in \(\Omega_K\), they are \(E\)-linearly independent in \(\Omega_E\). By \cite[Tag~07P2]{cStacks}, \(\Omega_E\) has infinite dimension over \(E\), so \([E:E^p]=\infty\) and \(E\) is not \(F\)-finite. Therefore no \(F\)-finite subfield \(E\subset K\) with \(K/E\) separable can contain both \(b\) and \(x_0\), so \(K\) cannot be a directed union of such subfields.
+\end{proof}
+
+Proposition~\ref{prop:cfield} obstructs only the regular-approximation method of Corollary~\ref{cor:cbase}(2); it produces no counterexample to regular modifications~\textup{(R)} or to motivic constructibility over \(K\).
+
+\subsection{Resolution and duality in bounded dimension}\label{subsec:bounded}
+
+A second theorem from the Resolution Lean release removes the \(F\)-finiteness restriction entirely in sufficiently large residue characteristics, at the cost of a dimension-dependent bound. For each integer \(d\ge 0\), fix a prime threshold \(p_0(d)\) supplied by the released mixed-characteristic resolution theorem \texttt{resolutionMixedCharacteristic} \cite{resLeanLarge}: every reduced quasi-compact excellent scheme of dimension at most \(d\) whose positive residue characteristics are all at least \(p_0(d)\) admits a composite of two blowups with regular source, whose centers lie over the singular locus and whose composite is therefore an isomorphism over the regular locus, with \emph{no} restriction on the \(p\)-degrees \([\kappa(x):\kappa(x)^p]\).
+
+To combine this theorem with \textup{(LR)} for the remaining finitely many small primes, say that a Noetherian scheme \(V\) satisfies condition~\((\ast_d)\) if every singular point \(x\in\Sing(V_{\red})\) of positive residue characteristic \(0<p<p_0(d)\) has an \(F\)-finite residue field \(\kappa(x)\). Notice that regular points of \(V_{\red}\), as well as singular points of residue characteristic \(0\) or \(p\ge p_0(d)\), may have arbitrary residue fields.
+
+\begin{theorem}\label{thm:cbounded}
+Assume \textup{(LR)}, the large-characteristic resolution theorem \cite{resLeanLarge}, and \cite[Theorem~B]{FY26}. Let \(T\) be a finite-dimensional quasi-excellent Noetherian scheme and fix \(d\ge 0\).
+\begin{enumerate}
+  \item Every integral quasi-excellent Noetherian scheme \(V\) of dimension at most \(d\) satisfying~\((\ast_d)\) admits a projective birational modification \(Y\to V\) with \(Y\) regular and integral, restricting to an isomorphism over \(\Reg(V)\).
+  \item Let \(C_d(T)\subset\SH_c(T)\) be the thick subcategory generated by all \(p_*L\) with \(p:Y\to T\) proper, \(Y\) regular of dimension at most \(d\), and \(L\in\SH(Y)\) invertible. If \(a:V\to T\) is proper, \(\dim V\le d\), and \(V\) satisfies~\((\ast_d)\), then \(a_*\one_V(n)\in C_d(T)\) for every \(n\in\Z\). More generally, for a separated finite-type morphism \(a:V\to T\) admitting a compactification \(V\hookrightarrow\overline{V}\to T\) with \(\dim\overline{V}\le d\), one has \(a_!\one_V(n)\in C_d(T)\) provided that both \(\overline{V}\) and its reduced boundary \((\overline{V}\setminus V)_{\red}\) satisfy~\((\ast_d)\).
+  \item Let \(g:T\to S\) be separated of finite type with \(S\) regular, and let \(K\in\SH(S)\) be invertible. Then \(D_T=\Hom_T(-,g^!K)\) restricts to an involutive anti-equivalence on \(C_d(T)\). If \(\dim T\le d\) and \(T\) satisfies~\((\ast_d)\), then \(g^!K\) is constructible and the unit \(\one_T\) is canonically bidual for \(D_T\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The key idea for~(1) is to resolve the large-characteristic open first by two blowups, extend their centers by scheme-theoretic closure so as never to touch \(\Reg(V)\), and then apply \textup{(LR)} to the remaining singular locus, which is forced to lie over small-characteristic singular points of \(V\).
+
+\emph{Proof of~(1).}
+Let \(\nu:P\to V\) be the normalization. As in the proof of Corollary~\ref{cor:cbase}(1), \(\nu\) is finite, \(P\) is integral and excellent, \(\dim P=\dim V\le d\), and \(\nu\) is an isomorphism over \(\Reg(V)\) (since regular local rings are normal). Let \(N=\prod_{0<p<p_0(d)} p\) (taking the empty product \(N=1\) if no such prime exists), and set \(U=P[1/N]\).
+
+If \(U\) is nonempty, it is a dense open subscheme of \(P\) that is reduced, quasi-compact, excellent, and of dimension at most \(d\), with all positive residue characteristics at least \(p_0(d)\). Applying \cite{resLeanLarge} to \(U\) yields a composite of two blowups \(U_2\to U_1\to U\) with \(U_2\) regular and centers supported over \(\Sing(U)\). We extend these two blowups sequentially to \(P\):
+\begin{itemize}
+  \item Let \(\overline{Z}_1\subset P\) be the scheme-theoretic closure of the first center \(Z_1\subset U\), and let \(\pi_1:P_1\to P\) be the blowup of \(P\) along the coherent ideal defining \(\overline{Z}_1\). Since \(Z_1\) is supported in \(\Sing(U)\subseteq\Sing(P)\) and \(\Sing(P)\) is closed in the excellent scheme \(P\), \(\operatorname{Supp}(\overline{Z}_1)\subseteq\Sing(P)\). Because blowups commute with open restriction, \(\pi_1^{-1}(U)\cong U_1\).
+  \item Similarly, let \(\overline{Z}_2\subset P_1\) be the scheme-theoretic closure of the second center \(Z_2\subset U_1\), and let \(\pi_2:P'\to P_1\) be the blowup of \(P_1\) along \(\overline{Z}_2\). Since \(Z_2\) lies over \(\Sing(U)\), \(\operatorname{Supp}(\overline{Z}_2)\) is contained in the closed subset \(\pi_1^{-1}(\Sing(P))\).
+\end{itemize}
+Each extended blowup is projective, birational, and integral (locally its Rees algebra is a subring of a polynomial ring over an integral domain, and the blowup is an isomorphism near the generic point), and is an isomorphism over \(\Reg(P)\). Thus \(P'\to P\) is projective, integral, birational, an isomorphism over \(\Reg(P)\), and regular over \(U\). If \(U=\emptyset\), simply set \(P'=P\).
+
+Because \(P'\) is integral and excellent, \(\Sing(P')\) is closed and nowhere dense in \(P'\). Let \(x'\in\Sing(P')\), with image \(x\in V\). Since \(P'\) is regular over \(U=P[1/N]\), the residue characteristic of \(x'\) (and hence of \(x\)) must divide \(N\), so \(0<p<p_0(d)\). Moreover, since both \(\nu:P\to V\) and \(P'\to P\) are isomorphisms over \(\Reg(V)\), we must have \(x\in\Sing(V)\). By~\((\ast_d)\), the residue field \(\kappa(x)\) is \(F\)-finite. Since \(P'\to V\) is of finite type, \(\kappa(x')\) is finitely generated over \(\kappa(x)\) and therefore also \(F\)-finite. Applying \textup{(LR)} to \(P'\) with boundary \(D=\Sing(P')_{\red}\) yields a projective birational morphism \(Y\to P'\) with \(Y\) regular and integral, isomorphic over \(\Reg(P')\supseteq\Reg(V)\). Composing \(Y\to P'\to P\to V\) (a finite morphism followed by projective morphisms over a Noetherian scheme is projective) proves~(1).
+
+\emph{Proof of~(2).}
+Suppose first that \(a:V\to T\) is proper with \(\dim V\le d\) and \(V\) satisfying~\((\ast_d)\). We induct on \(\dim V\); by nil-invariance we may assume \(V\) is reduced. Let \(V_1,\dots,V_r\) be the reduced irreducible components of \(V\). At any point \(x\in\Reg(V)\), the local ring \(\mathcal{O}_{V,x}\) is regular and hence an integral domain, so \(x\) belongs to a unique component \(V_\alpha\) and is regular on \(V_\alpha\). Thus \(\Sing(V_\alpha)\subseteq\Sing(V)\cap V_\alpha\), so each \(V_\alpha\) is integral, quasi-excellent, of dimension at most \(d\), and satisfies~\((\ast_d)\).
+
+Apply~(1) to each \(V_\alpha\) to obtain a projective birational modification \(V'_\alpha\to V_\alpha\) with \(V'_\alpha\) regular and integral, isomorphic over \(\Reg(V_\alpha)\), and form \(\pi:V'=\bigsqcup_\alpha V'_\alpha\to V\). By the dimension inequality \cite[Tag~02IJ]{cStacks}, \(\dim V'_\alpha\le\dim V_\alpha\le d\), so \(V'\) is regular of dimension at most \(d\) and proper over \(T\); hence \(M(V'/T)(n)\in C_d(T)\) for all \(n\in\Z\).
+
+Let \(W=\Reg(V)\) and \(W'=\pi^{-1}(W)\). Since the components \(V_\alpha\) are pairwise disjoint over \(W\) and \(W\cap V_\alpha\subseteq\Reg(V_\alpha)\), \(\pi\) restricts to an isomorphism \(W'\xrightarrow{\sim} W\). Moreover, \(W\) is dense open in the reduced quasi-excellent scheme \(V\), and hence \(W'\) is dense open in \(V'\). The reduced complements \(F=(V\setminus W)_{\red}=\Sing(V)_{\red}\) and \(F'=(V'\setminus W')_{\red}\) are proper over \(T\), have dimension strictly less than \(\dim V\), and both map into \(\Sing(V)\). Consequently, every point of \(F\) or \(F'\) of residue characteristic \(0<p<p_0(d)\) maps to a point of \(\Sing(V)\) of the same residue characteristic, whose residue field is \(F\)-finite by~\((\ast_d)\); by finite generation, both \(F\) and \(F'\) inherit~\((\ast_d)\) with the same threshold \(p_0(d)\). By induction, \(M(F/T)(n)\) and \(M(F'/T)(n)\) lie in \(C_d(T)\), and the two localization sequences \eqref{eq:loc-motive} through \(M(W/T)(n)\simeq M(W'/T)(n)\) yield \(a_*\one_V(n)=M(V/T)(n)\in C_d(T)\).
+
+For the compactification statement, apply the proper case to \(\overline{V}\) and to its reduced boundary \(\partial V=(\overline{V}\setminus V)_{\red}\) (which has \(\dim\partial V\le d\)), and take the fiber in the localization sequence \(a_!\one_V(n)\to M(\overline{V}/T)(n)\to M(\partial V/T)(n)\).
+
+\emph{Proof of~(3).}
+For any generator \(p_*L\in C_d(T)\) (with \(p:Y\to T\) proper, \(Y\) regular of dimension at most \(d\), and \(L\) invertible), the formula \(D_T(p_*L)\simeq p_*(L^{-1}\otimes (gp)^!K)\) from Theorem~\ref{thm:cdual} preserves the source \(Y\) (and hence the dimension bound \(\dim Y\le d\)). Since evaluation is invertible on every generator, \(D_T\) restricts to an involutive anti-equivalence on \(C_d(T)\). Finally, if \(\dim T\le d\) and \(T\) satisfies~\((\ast_d)\), then applying~(2) to \(\id_T:T\to T\) places \(\one_T\) in \(C_d(T)\). Therefore \(g^!K\simeq D_T(\one_T)\in C_d(T)\subset\SH_c(T)\) is constructible, and \(\one_T\to D_T(D_T(\one_T))\) is an equivalence.
+\end{proof}
+
+\begin{remark}[Scope of the resolution inputs over general bases]
+The intermediate field theorem from the released resolution proof \cite[Theorem~1.1]{resLeanFFinite} (see also \cite[\S2, Theorem~M]{resLean}) resolves separated integral schemes of finite type over an \(F\)-finite field of characteristic \(p>0\). Over a general quasi-excellent base \(B\), the singular boundary of a proper model can contain points of small positive characteristic and infinite \(p\)-degree, where neither \cite{resLeanFFinite} nor Theorem~\ref{thm:cbounded} supplies a modification. Furthermore, even when \(T\) is a field, smooth test schemes \(V\to T\) have unbounded Krull dimension while the large-characteristic threshold \(p_0(d)\) of \cite{resLeanLarge} depends on \(d\). Hence Theorem~\ref{thm:cbounded} does not by itself establish condition~\textup{(G)} on arbitrary \(T\). Extending Theorems~\ref{main:A} and~\ref{main:B} to unrestricted finite-dimensional quasi-excellent bases remains an open problem---either by establishing~\textup{(G)} without \(F\)-finiteness or by finding a finiteness argument that bypasses regular generation.
+\end{remark}
+
+\section{Filtered d\'evissage for algebraic \texorpdfstring{\(K\)}{K}-theory}\label{sec:filtered}
+
+In this section we turn to the effective slice filtration on algebraic \(K\)-theory and prove Theorem~\ref{main:C}. For any qcqs scheme \(X\), write
+\[
+  T_X = \one_X(1)[2], \qquad F_X^a = f_a\KGL_X \quad (a\in\Z), \qquad A_X = F_X^0 = \kgl_X,
+\]
+where \(f_a:\SH(X)\to\SH(X)\) denotes the \(a\)th effective cover functor in Voevodsky's slice filtration (the right adjoint to the inclusion of the \(a\)-effective subcategory \(\Sigma^{0,a}\SH^{\mathrm{eff}}(X)\hookrightarrow\SH(X)\)). By the integral slice computation of Bachmann--Elmanto--Morrow \cite[\S4.1.2, Theorem~9.3, Corollaries~9.6--9.7]{kBEM}, Bott periodicity and the identification of the zeroth slice \(s_0\KGL_X\simeq\HZ_X\) furnish canonical equivalences
+\begin{equation}\label{eq:k-bott}
+  F_X^a \simeq T_X^a \otimes A_X, \qquad
+  s_a\KGL_X = \cofib(F_X^{a+1}\to F_X^a) \simeq T_X^a \otimes \HZ_X \qquad (a\in\Z).
+\end{equation}
+Under these identifications, the transition morphism \(F_X^{a+1}\to F_X^a\) is multiplication by the Bott element \(\beta:T_X\to A_X\) tensored with \(T_X^a\). Crucially, these filtered algebras are stable under arbitrary base change: for every morphism \(f:Y\to X\) of qcqs schemes, the canonical pullback morphism identifies \(f^*F_X^\bullet\xrightarrow{\sim} F_Y^\bullet\) as filtered algebras \cite[Corollaries~9.6--9.7]{kBEM}.
+
+The heart of Theorem~\ref{main:C} is a general principle showing that, in any exhaustive \(\Z\)-indexed tower, purity of the colimit together with purity of all associated graded layers forces purity of every stage of the tower.
+
+\begin{lemma}[Purity in an exhaustive tower]\label{lem:k-exhaust}
+Let \(i:Z\hookrightarrow X\) be a regular closed immersion of Noetherian schemes with normal bundle \(N\). Let \((P^a)_{a\in\Z}\) be a decreasing tower \(\cdots\to P^{a+1}\to P^a\to P^{a-1}\to\cdots\) in \(\SH(X)\) with exhaustive colimit \(P=\colim_{a\to-\infty} P^a\). Assume that the purity morphism
+\[
+  \pur_i(E) : \Th_Z(-N)\otimes i^*E \longrightarrow i^!E
+\]
+is an equivalence for \(E=P\) and for every layer \(\cofib(P^{a+1}\to P^a)\) \((a\in\Z)\). Then \(\pur_i(P^a)\) is an equivalence for every \(a\in\Z\).
+\end{lemma}
+
+\begin{proof}
+Consider the purity-defect functor \(C_i:\SH(X)\to\SH(Z)\) defined by
+\[
+  C_i(E) = \cofib\bigl(\pur_i(E):\Th_Z(-N)\otimes i^*E\longrightarrow i^!E\bigr),
+\]
+so that \(\pur_i(E)\) is an equivalence if and only if \(C_i(E)=0\). We verify two formal properties of \(C_i\) and then apply them to the tower \((P^a)\).
+
+\emph{Step 1: Exactness and preservation of filtered colimits.}
+Because \(i^*\), \(\Th_Z(-N)\otimes-\), and \(i^!\) are exact functors, \(C_i\) is exact. We claim that \(C_i\) also preserves filtered colimits. Both \(i^*\) and \(\Th_Z(-N)\otimes-\) are left adjoints and hence preserve all colimits, so it suffices to check that \(i^!\) preserves filtered colimits.
+
+Let \(j:U=X\setminus Z\hookrightarrow X\) be the complementary open immersion; because \(X\) is Noetherian, \(U\) is quasi-compact and \(j\) is qcqs. Applying \(i^*\) to the localization fiber sequence \(i_*i^!E\to E\to j_*j^*E\) and using \(i^*i_*\simeq\id_Z\) gives a natural fiber expression
+\[
+  i^!E \simeq \fib\bigl(i^*E \longrightarrow i^*j_*j^*E\bigr).
+\]
+We check that \(j_*\) preserves filtered colimits. For any compact smooth Tate generator \(G=\Sigma^{r,s}u_\sharp\one_V\) of \(\SH(X)\) (with \(u:V\to X\) smooth separated of finite type), smooth base change gives \(j^*G\simeq\Sigma^{r,s}(u_U)_\sharp\one_{V\times_X U}\), which is compact in \(\SH(U)\). Thus \(j^*\) preserves compact generators, and by the adjunction \(j^*\dashv j_*\) it follows that \(j_*\) preserves filtered colimits (since compact generators detect equivalences in \(\SH(X)\)). Since \(i^*\) and \(j^*\) preserve colimits and finite fibers in stable \(\infty\)-categories commute with filtered colimits, \(i^!\)---and hence \(C_i\)---preserves filtered colimits.
+
+\emph{Step 2: Killing the defect tower.}
+Applying the exact functor \(C_i\) to the cofiber sequences \(P^{a+1}\to P^a\to\cofib(P^{a+1}\to P^a)\) and using our hypothesis \(C_i(\cofib(P^{a+1}\to P^a))=0\), we see that every transition morphism \(C_i(P^{a+1})\to C_i(P^a)\) is an equivalence. Now fix any \(a\in\Z\) and consider the directed system
+\[
+  C_i(P^a) \xrightarrow{\ \sim\ } C_i(P^{a-1}) \xrightarrow{\ \sim\ } C_i(P^{a-2}) \xrightarrow{\ \sim\ } \cdots
+\]
+indexed by \(\{m\in\Z : m\le a\}\). Because every transition map is an equivalence, the colimit of this system is canonically equivalent to its initial term \(C_i(P^a)\). On the other hand, \(\{m\le a\}\) is cofinal in the indexing poset of the tower, and \(C_i\) preserves filtered colimits by Step~1, so
+\[
+  C_i(P^a) \simeq \colim_{m\le a} C_i(P^m) \simeq C_i\Bigl(\colim_{m\to-\infty} P^m\Bigr) \simeq C_i(P) = 0.
+\]
+Hence \(\pur_i(P^a)\) is an equivalence for every \(a\in\Z\).
+\end{proof}
+
+We now specialize Lemma~\ref{lem:k-exhaust} to the slice tower of \(\KGL\) and incorporate the connective \(K\)-theory orientation.
+
+\begin{theorem}[Integral filtered d\'evissage]\label{thm:k-filtered}
+Let \(i:Z\hookrightarrow X\) be a regular closed immersion of pure codimension \(c\) between regular Noetherian schemes. Then the purity morphism \(\pur_i(F_X^a)\) is an equivalence for every \(a\in\Z\) if and only if \(\pur_i(\HZ_X)\) is an equivalence.
+
+When this holds---in particular for every regular Noetherian pair under \textup{(LR)} by \cite[Theorem~A]{FY26}---there is a canonical equivalence of \(\Z\)-indexed towers in \(\SH(Z)\),
+\begin{equation}\label{eq:k-filtered}
+  \bigl(F_Z^{a-c}\bigr)_{a\in\Z} \xrightarrow{\ \sim\ } \bigl(i^!F_X^a\bigr)_{a\in\Z}.
+\end{equation}
+This equivalence respects the module action of \(i^*F_X^\bullet\simeq F_Z^\bullet\), is transitive with respect to compositions of regular closed immersions between regular Noetherian schemes, and is compatible with transverse base change of regular pairs.
+\end{theorem}
+
+\begin{proof}
+We first prove the equivalence between tower purity and \(\HZ\)-purity, then construct the oriented tower equivalence \eqref{eq:k-filtered}, and finally verify its multiplicative and functorial compatibilities.
+
+\emph{Step 1: Equivalence of purities.}
+For any invertible object \(L\in\SH(X)\) and any \(E\in\SH(X)\), the exchange morphism \(i^*L\otimes i^!E\to i^!(L\otimes E)\) is an equivalence (by dualizability of \(L\) and the projection formula for \(i_*=i_!\), as in Step~1 of Theorem~\ref{thm:cdual}), and under this identification \(\pur_i(L\otimes E)\) corresponds to \(i^*L\otimes\pur_i(E)\). Taking \(L=T_X^a\) and \(E=\HZ_X\) shows that if \(\pur_i(\HZ_X)\) is an equivalence, then \(\pur_i(T_X^a\otimes\HZ_X)=\pur_i(\cofib(F_X^{a+1}\to F_X^a))\) is an equivalence for every \(a\in\Z\).
+
+Now the slice tower \((F_X^a)_{a\in\Z}\) is exhaustive with colimit \(\colim_{a\to-\infty} F_X^a\simeq\KGL_X\) \cite[Remark~3.38]{kBEM}, and unfiltered integral \(\KGL_X\) satisfies absolute purity for \(i\) \cite[Example~4.3.13]{kDJK}. Lemma~\ref{lem:k-exhaust} therefore implies that \(\pur_i(F_X^a)\) is an equivalence for all \(a\in\Z\). Conversely, if \(\pur_i(F_X^1)\) and \(\pur_i(F_X^0)\) are equivalences, taking the cofiber of the comparison square between \(a=1\) and \(a=0\) shows that \(\pur_i(\HZ_X)\simeq\pur_i(\cofib(F_X^1\to F_X^0))\) is an equivalence.
+
+\emph{Step 2: Construction of the tower equivalence \eqref{eq:k-filtered}.}
+We first observe that the standard orientation of \(\KGL_Z\) descends canonically to an orientation on connective \(K\)-theory \(A_Z=\kgl_Z\). Indeed, the reduced suspension spectrum \(\tilde{\Sigma}^\infty\PP^\infty_Z\) is \(1\)-effective (being built from \(\PP^n_Z/\PP^{n-1}_Z\simeq T_Z^n\)), so the orientation map \(\tilde{\Sigma}^\infty\PP^\infty_Z\to T_Z\otimes\KGL_Z\) factors uniquely through the \(1\)-effective cover \(f_1(T_Z\otimes\KGL_Z)\simeq T_Z\otimes f_0\KGL_Z=T_Z\otimes A_Z\) by the defining adjunction of \(f_1\) \cite[Remarks~3.46--3.48, Lemma~4.5]{kBEM}.
+
+For the rank-\(c\) normal bundle \(N\) of \(i\), this orientation furnishes a canonical \(A_Z\)-linear Thom equivalence \(\Th_Z(-N)\otimes A_Z\simeq T_Z^{-c}\otimes A_Z\). Because \(i^*F_X^\bullet\simeq F_Z^\bullet\) is a filtered \(A_Z\)-module whose \(a\)th stage is \(T_Z^a\otimes A_Z\) with transitions induced by \(\beta:T_Z\to A_Z\) \eqref{eq:k-bott}, tensoring the \(A_Z\)-linear Thom equivalence with \(F_Z^\bullet\) over \(A_Z\) yields a canonical equivalence of towers
+\[
+  \Th_Z(-N)\otimes i^*F_X^\bullet
+  \simeq \Th_Z(-N)\otimes A_Z\otimes_{A_Z} F_Z^\bullet
+  \simeq T_Z^{-c}\otimes F_Z^\bullet
+  \simeq F_Z^{\bullet-c},
+\]
+whose \(a\)th term is \(\Th_Z(-N)\otimes i^*F_X^a\simeq T_Z^{a-c}\otimes A_Z\simeq F_Z^{a-c}\). On the other hand, \(\pur_i(-):\Th_Z(-N)\otimes i^*(-)\to i^!(-)\) is a natural transformation of functors \(\SH(X)\to\SH(Z)\), so evaluating it on the tower \(F_X^\bullet\) gives a morphism of towers \(\Th_Z(-N)\otimes i^*F_X^\bullet\to i^!F_X^\bullet\) that is stagewise an equivalence by Step~1. Composing the inverse of the Thom tower equivalence with \(\pur_i(F_X^\bullet)\) yields the canonical tower equivalence \eqref{eq:k-filtered}.
+
+\emph{Step 3: Module structure, transitivity, and base change.}
+In filtration bidegrees \((b,a)\), the \(F_Z^\bullet\)-module action on the left of \eqref{eq:k-filtered} is the filtered product \(F_Z^b\otimes F_Z^{a-c}\to F_Z^{a+b-c}\), while on the right it is the exchange \(i^*F_X^b\otimes i^!F_X^a\to i^!(F_X^b\otimes F_X^a)\) followed by multiplication \(F_X^b\otimes F_X^a\to F_X^{a+b}\). These agree because \(\pur_i\) is induced by multiplication by the fundamental class of \(i\) (hence is a lax \(i^*\)-module map) and the Thom equivalence is \(A_Z\)-linear.
+
+Now let \(h:W\hookrightarrow Z\) be a regular closed immersion of pure codimension \(d\) with \(W\) regular. The short exact sequence of normal bundles \(0\to N_h\to N_{ih}\to h^*N_i\to 0\) identifies \(\Th_W(-N_h)\otimes h^*\Th_Z(-N_i)\simeq\Th_W(-N_{ih})\). Multiplicativity of Thom classes for the \(A\)-orientation together with composition of fundamental classes \cite[Theorem~3.3.2, \S4.3]{kDJK} identifies the iterated equivalence \(F_W^{a-c-d}\xrightarrow{\sim} h^!F_Z^{a-c}\xrightarrow{\sim} h^!i^!F_X^a\simeq (ih)^!F_X^a\) with the map \eqref{eq:k-filtered} for \(ih\) (with total codimension shift \(c+d\)). Likewise, compatibility with transverse base change follows directly from transverse base change for fundamental classes \cite[\S\S3.2--3.3]{kDJK} together with pullback stability of \(F^\bullet\) and Thom classes.
+\end{proof}
+
+For any qcqs scheme \(Y\), define the \(\A^1\)-invariant motivic filtration on homotopy \(K\)-theory by
+\[
+  \Fil^a_{\A^1}\KH(Y) = \Map_{\SH(Y)}(\one_Y, F_Y^a) \qquad (a\in\Z).
+\]
+When \(Y\) is regular Noetherian, the canonical map \(K(Y)\to\KH(Y)\) is an equivalence, so this defines a \(\Z\)-indexed filtration on \(K(Y)\). If \(Y\) has finite valuative dimension \(e\), then \(\Fil^a_{\A^1}\KH(Y)\) is \((a-e)\)-connective \cite[Corollary~9.5]{kBEM}, so the positive tail converges to zero in that case. Notice that Lemma~\ref{lem:k-exhaust} and Theorem~\ref{thm:k-filtered} require only exhaustiveness as \(a\to-\infty\) and therefore apply to regular Noetherian schemes of arbitrary (even infinite) Krull dimension.
+
+\begin{corollary}\label{cor:k-local}
+Under the purity hypothesis of Theorem~\ref{thm:k-filtered}, let \(U=X\setminus Z\) with open immersion \(j:U\hookrightarrow X\). Then there is a canonical fiber sequence of filtered spectra whose \(a\)th stage is
+\[
+  \Fil^{a-c}_{\A^1}\KH(Z)
+  \xrightarrow{\ i_*\ }
+  \Fil^a_{\A^1}\KH(X)
+  \xrightarrow{\ j^*\ }
+  \Fil^a_{\A^1}\KH(U).
+\]
+On associated graded pieces, the first map is the oriented Gysin morphism for integral motivic cohomology \(\HZ\). Passing to the colimit as \(a\to-\infty\) recovers the classical Quillen d\'evissage and localization fiber sequence for algebraic \(K\)-theory.
+\end{corollary}
+
+\begin{proof}
+Apply the global sections functor \(\Map_{\SH(X)}(\one_X,-)\) to the localization fiber sequence of towers
+\[
+  i_*i^!F_X^\bullet \longrightarrow F_X^\bullet \longrightarrow j_*j^*F_X^\bullet
+\]
+in \(\SH(X)\). By adjunction, \(\Map_{\SH(X)}(\one_X,i_*i^!F_X^a)\simeq\Map_{\SH(Z)}(\one_Z,i^!F_X^a)\), which Theorem~\ref{thm:k-filtered} identifies canonically as a tower with \(\Fil^{\bullet-c}_{\A^1}\KH(Z)\). Similarly, \(\Map_{\SH(X)}(\one_X,j_*j^*F_X^a)\simeq\Map_{\SH(U)}(\one_U,j^*F_X^a)\simeq\Fil^a_{\A^1}\KH(U)\) by pullback stability of \(F^\bullet\) \cite[Corollaries~9.6--9.7]{kBEM}. This produces the asserted fiber sequence of filtered spectra.
+
+By construction, the first map is induced by the equivalence \eqref{eq:k-filtered} followed by the counit \(i_*i^!\to\id\). Taking associated gradeds \(\cofib(\Fil^{a+1}\to\Fil^a)\) is exact and recovers the same construction on the layers \(T^a\otimes\HZ\) of \eqref{eq:k-bott}, with orientation induced from \(A=\kgl\), which is the oriented Gysin map for \(\HZ\).
+
+Finally, because \(\one_X\) is compact in \(\SH(X)\), \(\Map_{\SH(X)}(\one_X,-)\) commutes with filtered colimits. Taking \(\colim_{a\to-\infty}\) therefore yields the localization fiber sequence for \(\KGL_X\), where the first map is induced by the \(\KGL\)-purity equivalence and the counit \(i_*i^!\KGL_X\to\KGL_X\). In \(K\)-theory, the Thom class of the zero section of a vector bundle is represented by its Koszul complex; under deformation to the normal cone, this yields the regular-immersion fundamental class supported on \(Z\), represented by \(i_*\mathcal{O}_Z\). Under Jin's Borel--Moore identification for algebraic \(G\)-theory \cite[Lemmas~3.1.3, 3.3.4, 3.3.6, Corollary~3.3.7]{kJinG} applied over base \(X\), the proper counit gives pushforward on coherent complexes and the orientation gives lci pullback of \(G\)-theory. Since \(Z\), \(X\), and \(U\) are regular Noetherian, \(K\simeq G\simeq\KH\) on all three schemes, and the underlying fiber sequence is Quillen's d\'evissage and localization sequence.
+\end{proof}
+
+\begin{remark}[Unconditional cases of filtered d\'evissage]
+Whenever \(\pur_i(\HZ_X)\) is known independently of \textup{(LR)}, Theorem~\ref{thm:k-filtered} and Corollary~\ref{cor:k-local} hold unconditionally. In particular, this includes every regular closed pair over a field (by equal-characteristic absolute purity \cite[Theorem~C.1]{cDFJK} applied to \(\HZ\)) and the closed point of any mixed-characteristic discrete valuation ring (by \cite[Proposition~8.3, Corollary~8.4]{fsTrait}, using \cite[Remark~4.14, Theorem~9.3]{kBEM} to identify the integral coefficient \(\HZ\)).
+\end{remark}
+
+\subsection*{Comparison of filtrations}
+It is illuminating to compare Corollary~\ref{cor:k-local} with two other motivic filtrations on algebraic \(K\)-theory and \(G\)-theory. First, Taylor \cite[Theorems~3.5 and~3.7]{kTaylor} uses the exceptional pullbacks of the slices and effective covers of \(\KGL_{\Z}\) to construct a Borel--Moore filtration on the \(G\)-theory of separated finite-type \(\Z\)-schemes. The content of \eqref{eq:k-filtered} for a regular pair is the identification of the exceptional tower \(i^!F_X^\bullet\) with the intrinsic shifted cover tower \(F_Z^{\bullet-c}\) on the closed subscheme \(Z\).
+
+Second, compare \(\Fil^\bullet_{\A^1}\KH\) with the generally non-\(\A^1\)-invariant motivic filtration \(\Fil^\bullet_{\mathrm{mot}}K\) of Elmanto--Morrow and Bouis \cite{kEM,kBouis}. By the filtered pullback construction of \cite[Definition~3.19]{kBouis} and \cite[Corollary~9.5]{kBEM}, there is a natural multiplicative comparison of filtered spectra
+\[
+  \Fil^\bullet_{\mathrm{mot}}K
+  \longrightarrow \Fil^\bullet_{\mathrm{cdh}}\KH
+  \longrightarrow \Fil^\bullet_{\A^1}\KH.
+\]
+In weight \(a\ge 0\), shifting the induced map on \(a\)th associated graded pieces by \([-2a]\) identifies it with the \(\A^1\)-localization unit
+\[
+  \Z(a)^{\mathrm{mot}}(Y)
+  \longrightarrow \bigl(L_{\A^1}\Z(a)^{\mathrm{mot}}\bigr)(Y)
+  \simeq \Z(a)^{\A^1}(Y)
+\]
+by \cite[Theorem~6.5]{kBouis}.
+
+For a regular Noetherian scheme \(Y\), this filtered comparison \(\Fil^\bullet_{\mathrm{mot}}K(Y)\to\Fil^\bullet_{\A^1}\KH(Y)\) is an equivalence if and only if the \(\A^1\)-localization unit \(\Z(a)^{\mathrm{mot}}(Y)\to\Z(a)^{\A^1}(Y)\) is an equivalence for every \(a\ge 0\). Indeed, for every \(a\le 0\), the unit \(\one_Y\) is \(a\)-effective, so the defining adjunction of \(f_a\) identifies \(\Fil^a_{\A^1}\KH(Y)\xrightarrow{\sim}\KH(Y)\); likewise \(\Fil^a_{\mathrm{mot}}K(Y)\simeq K(Y)\) for \(a\le 0\) by \cite[Theorem~4.46]{kBouis}. On regular Noetherian \(Y\), the underlying map \(K(Y)\to\KH(Y)\) is an equivalence. Inducting \emph{upward} on \(a=0,1,2,\dots\) via the fiber sequences \(\Fil^{a+1}\to\Fil^a\to\gr^a\) therefore proves the criterion without needing to commute an inverse limit.
+
+For example, if \(Y\) is regular Noetherian and ind-smooth over a Dedekind domain or over a cdh-locally \(F\)-smooth Pr\"ufer domain, then Bouis--Kundu \cite[Theorem~6.9]{kBK} prove that \(\Z(a)^{\mathrm{mot}}(Y)\xrightarrow{\sim}\Z(a)^{\mathrm{mot}}(Y\times\A^m)\) for all \(m\ge 0\), and the algebraic singular complex formula for \(L_{\A^1}\) gives the equivalence on graded pieces. Thus the filtered localization sequence of Corollary~\ref{cor:k-local} transfers directly to \(\Fil^\bullet_{\mathrm{mot}}K\) whenever \(Z\), \(X\), and \(U\) satisfy this \(\A^1\)-invariance criterion. On a general ramified regular pair, Corollary~\ref{cor:k-local} applies unconditionally (given \(\HZ\)-purity) to the slice filtration \(\Fil^\bullet_{\A^1}\KH\), while the unlocalized comparison with \(\Fil^\bullet_{\mathrm{mot}}K\) in positive weights remains a separate question.
+
+\section{The Lazard ring and the local Chow group problem}\label{sec:cobordism}
+
+In this final section we prove Theorem~\ref{main:D}, Corollary~\ref{main:four}, and the reduction to arithmetic local models (Corollary~\ref{cor:arithmetic-reduction}). Let \(L_*=\bigoplus_{q\in\Z} L_q\) denote the graded Lazard ring, with \(L_q\) the weight-\(q\) summand (a finitely generated free abelian group, with \(L_0=\Z\) and \(L_q=0\) for \(q<0\)). Fix a regular Noetherian local ring \(R\), and put \(S=\Spec R\) and \(d=\dim R\); note that \(d<\infty\) by Krull's height theorem.
+
+The canonical orientation on algebraic cobordism \(\MGL_S\) classifies a formal group law over the diagonal homotopy ring \(\bigoplus_{n\in\Z}\pi_{2n,n}\MGL_S\), inducing a graded ring homomorphism
+\[
+  \lambda_R : L_* \longrightarrow \bigoplus_{n\in\Z} \pi_{2n,n}\MGL_S.
+\]
+This is the homomorphism appearing in Voevodsky's ICM conjecture \cite[Conjecture~1]{voeICM}. Observe first that \(\lambda_R\) is \emph{always} a split injection integrally: letting \(i_0:\Spec k\hookrightarrow S\) be the closed point, pullback along \(i_0\) commutes with the orientation (since \(\MGL\) pulls back from \(\Spec\Z\)), so \(i_0^*\circ\lambda_R=\lambda_k\). By the field theorem of Bachmann--Hopkins \cite[Theorem~7.6]{mBH}, \(\lambda_k\) is an integral isomorphism over every field \(k\); hence \(\lambda_k^{-1}\circ i_0^*\) is a retraction of \(\lambda_R\). The entire coefficient problem for \(R\) therefore reduces to the \emph{surjectivity} of \(\lambda_R\).
+
+To analyze surjectivity, we require only \emph{point purity} for \(\HZ\) on \(S\): namely, that for every point \(x\in S\), the purity morphism \(\pur_{i_x}(\HZ)\) is an equivalence for the closed point \(i_x:\Spec\kappa(x)\hookrightarrow\Spec\mathcal{O}_{S,x}\). Under \textup{(LR)}, this point purity holds for every regular Noetherian local ring by \cite[Theorem~A]{FY26}. Crucially, our argument below never requires acyclicity of a Gersten complex on \(S\).
+
+\subsection{The diagonal of motivic cohomology}\label{subsec:mchow}
+
+We first compute the motivic cohomology of \(S\) above and on the diagonal \(a=2b\) using the coniveau spectral sequence.
+
+\begin{lemma}\label{lem:mchow}
+Assume point purity for \(\HZ\) on \(S=\Spec R\). Then \(H^{a,b}(S)=0\) whenever \(b<0\) or \(a>2b\). Moreover, for every \(r\ge 0\), there is a canonical isomorphism
+\[
+  \CH^r(S) \xrightarrow{\ \sim\ } H^{2r,r}(S)
+\]
+sending the class of a codimension-\(r\) point \(x\in S^{(r)}\) to its cycle class.
+\end{lemma}
+
+\begin{proof}
+We construct the coniveau spectral sequence for \(\HZ_S\), deduce the vanishing region and collapse onto a single column along \(a=2b\), and finally identify the sole incoming differential with Quillen's divisor map by comparing exact couples through the slice cover \(F_S^r\).
+
+\emph{Step 1: The coniveau spectral sequence.}
+Filtering the cohomology of \(S\) by closed supports of codimension at least \(p\) (for \(0\le p\le d\)), taking localization cofiber sequences for nested pairs of closed subsets \(Z^{p+1}\subset Z^p\), and passing to filtered colimits over supports yields a strongly convergent cohomological coniveau spectral sequence
+\begin{equation}\label{eq:mconiv}
+  E_1^{p,t}(b) = \bigoplus_{x\in S^{(p)}} H^{t-p,b-p}(\kappa(x))
+  \ \Longrightarrow\ H^{p+t,b}(S),
+\end{equation}
+with differentials \(d_j:E_j^{p,t}(b)\to E_j^{p+j,t-j+1}(b)\). Indeed, before applying purity, the \(E_1\)-term is \(\varinjlim_{Z^p,Z^{p+1}} H^{p+t,b}_{Z^p\setminus Z^{p+1}}(S\setminus Z^{p+1})\). Removing pairwise intersections of irreducible components of \(Z^p\) (which have codimension \(\ge p+1\)) and passing to the cofiltered limit of open neighborhoods of each \(x\in S^{(p)}\) identifies this filtered colimit with \(\bigoplus_{x\in S^{(p)}} H^{p+t,b}_x(\Spec\mathcal{O}_{S,x})\), using continuity of section spectra \cite[\S3.2]{kBEM}. Since \(x\hookrightarrow\Spec\mathcal{O}_{S,x}\) is a regular closed immersion of codimension \(p\), point purity and the orientation of \(\HZ\) shift the bidegree by \((-2p,-p)\), giving \(H^{p+t,b}_x(\Spec\mathcal{O}_{S,x})\cong H^{t-p,b-p}(\kappa(x))\). Because \(S\) has Krull dimension \(d<\infty\), there are only \(d+1\) columns \(0\le p\le d\), so convergence is finite.
+
+\emph{Step 2: Vanishing for \(b<0\) and \(a>2b\), and surviving column on \(a=2b\).}
+For any field \(F\), \(H^{u,v}(F)=0\) whenever \(v<0\) or \(u>v\): negative weights vanish by slice orthogonality, and for \(v\ge 0\) the comparison with Bloch's higher Chow complex over fields \cite[\S6.1]{kBEM} shows that a codimension-\(v\) cycle on an algebraic simplex of dimension \(2v-u<v\) must vanish.
+
+Inspecting \eqref{eq:mconiv} in total degree \(a=p+t\) (so \(t-p=a-2p\)):
+\begin{itemize}
+  \item If \(b<0\), then \(b-p<0\) for every \(p\ge 0\), so \(E_1^{p,t}(b)=0\) everywhere and \(H^{a,b}(S)=0\).
+  \item If \(a>2b\), then columns with \(p>b\) have negative weight \(b-p<0\), while columns with \(p\le b\) satisfy \(a-2p>2b-2p\ge b-p\), so again \(E_1^{p,a-p}(b)=0\) for all \(p\) and \(H^{a,b}(S)=0\).
+  \item For \((a,b)=(2r,r)\) with \(r\ge 0\), the same inequalities show that \(E_1^{p,2r-p}(r)=0\) for all \(p\neq r\): when \(p>r\) the weight is negative, and when \(p<r\) we have \(2(r-p)>r-p>0\). Hence only the column \(p=r\) survives, where
+  \[
+    E_1^{r,r}(r) = \bigoplus_{x\in S^{(r)}} H^{0,0}(\kappa(x)) = \bigoplus_{x\in S^{(r)}} \Z
+  \]
+  is the free abelian group of codimension-\(r\) cycles on \(S\).
+\end{itemize}
+At the position \((r,r)\), any outgoing differential \(d_j\) (\(j\ge 1\)) lands in column \(p=r+j>r\), which has negative weight \(-j<0\) and thus vanishes. Any incoming differential \(d_j\) (\(j\ge 2\)) originates at \((r-j,r+j-1)\), whose entries are \(H^{(r+j-1)-(r-j),\,r-(r-j)}(\kappa(x))=H^{2j-1,j}(\kappa(x))\), which vanish because \(2j-1>j\) for \(j\ge 2\). If \(r=0\), there is no \(p=-1\) column, so \(H^{0,0}(S)=\Z=\CH^0(S)\). For \(r\ge 1\), it follows that
+\[
+  H^{2r,r}(S) \cong E_2^{r,r}(r) = \operatorname{coker}\!\Bigl(d_1: E_1^{r-1,r}(r) \longrightarrow E_1^{r,r}(r)\Bigr).
+\]
+
+\emph{Step 3: Identification of \(d_1\) with Quillen's divisor map.}
+To compute \(\operatorname{im}(d_1)\) for \(r\ge 1\), consider the morphisms of motivic spectra in \(\SH(S)\):
+\[
+  \KGL_S \longleftarrow F_S^r \longrightarrow s_r\KGL_S = T_S^r\otimes\HZ_S.
+\]
+These induce a zig-zag of morphisms between the untwisted coniveau exact couples (obtained by mapping \(\one_S\) into the support filtration) of the three spectra, and in particular a zig-zag of commutative squares on the \(d_1\)-differentials from codimension \(r-1\) to codimension \(r\) (in homological degree \(1\to 0\)). Notice that at every point \(x\in S\), Theorem~\ref{thm:k-filtered} (using our point-purity hypothesis) identifies \(i_x^!F_S^r\simeq F_{\kappa(x)}^{r-\operatorname{codim}(x)}\), compatibly with the purity equivalences for \(\KGL_S\) and \(T_S^r\otimes\HZ_S\).
+
+Let us evaluate the resulting zig-zag on the target and source terms of \(d_1\):
+\begin{itemize}
+  \item At a codimension-\(r\) point \(x\in S^{(r)}\) with residue field \(F=\kappa(x)\), taking \(\pi_{0,0}\) of \(i_x^!\) gives
+  \[
+    K_0(F) \longleftarrow \pi_{0,0}(F_F^0) \longrightarrow \pi_{0,0}(\HZ_F) = H^{0,0}(F).
+  \]
+  The left map is an isomorphism because \(\one_F\) is \(0\)-effective, so \(\Map(\one_F,f_0\KGL_F)\xrightarrow{\sim}\Map(\one_F,\KGL_F)\). The right map has fiber \(\Gamma(F,F_F^1)\), which is \(1\)-connective over a field \cite[Proposition~3.44(1), proof of Theorem~6.3]{kBEM}, so \(\pi_{0,0}(F_F^1)=\pi_{-1,0}(F_F^1)=0\) and the right map is also an isomorphism. Both isomorphisms send the unit \(1\) to \(1\in\Z\).
+  \item At a codimension-\((r-1)\) point \(y\in S^{(r-1)}\) with residue field \(F=\kappa(y)\), taking \(\pi_{1,0}\) of \(i_y^!\) gives
+  \[
+    K_1(F) \longleftarrow \pi_{1,0}(F_F^1) \longrightarrow \pi_{1,0}(T_F\otimes\HZ_F) = H^{1,1}(F).
+  \]
+  The left map factors through \(\pi_{1,0}(F_F^1)\to\pi_{1,0}(F_F^0)\xrightarrow{\sim} K_1(F)\); the first arrow has cofiber \(\HZ_F\), whose homotopy groups \(\pi_{2,0}(\HZ_F)=H^{-2,0}(F)\) and \(\pi_{1,0}(\HZ_F)=H^{-1,0}(F)\) both vanish, so the left map is an isomorphism. The right map has fiber \(\Gamma(F,F_F^2)\), which is \(2\)-connective over \(F\) \cite[Proposition~3.44(1)]{kBEM}, so \(\pi_{1,0}(F_F^2)=\pi_{0,0}(F_F^2)=0\) and the right map is an isomorphism as well.
+\end{itemize}
+
+Because we have a zig-zag of isomorphisms between the \(d_1\)-differentials---acting as the identity on the cycle basis \(\bigoplus_{x\in S^{(r)}}\Z\)---the image of \(d_1\) in \eqref{eq:mconiv} coincides with the image of the \(\KGL\) boundary map \(\bigoplus_{y\in S^{(r-1)}} K_1(\kappa(y))\to\bigoplus_{x\in S^{(r)}} K_0(\kappa(x))\). On every open subscheme of the regular scheme \(S\), \(\KH\simeq K\), so the localization fiber is \(K\)-theory with support and d\'evissage identifies the point terms with coherent \(K\)-theory of the residue fields compatibly with localization. By Quillen \cite[\S7, Proposition~5.14]{mQuillen} (see also \cite[Lemma~2.18]{mSkalit}), the image of this boundary map is precisely the subgroup of divisors of rational functions on codimension-\((r-1)\) integral closed subschemes (including non-normal closures of points). Hence \(H^{2r,r}(S)\cong\operatorname{coker}(d_1)=\CH^r(S)\). Notice that this compares differentials at the \(E_1\)-page and never uses exactness of a Gersten complex.
+\end{proof}
+
+\subsection{A coefficient criterion}\label{subsec:mcriterion}
+
+We now plug Lemma~\ref{lem:mchow} into the integral slice spectral sequence of \(\MGL_S\) to establish the equivalence between \(\lambda_R\) being an isomorphism and the vanishing of positive-codimension local Chow groups.
+
+\begin{theorem}\label{thm:mcriterion}
+Let \(R\) be a regular Noetherian local ring with \(S=\Spec R\), and assume the point-purity hypothesis of Lemma~\ref{lem:mchow}. The following conditions are equivalent:
+\begin{enumerate}
+  \item the orientation map \(\lambda_R:L_*\to\bigoplus_{n\in\Z}\pi_{2n,n}\MGL_S\) is an isomorphism of graded rings;
+  \item \(\pi_{-2r,-r}\MGL_S=0\) for every \(r>0\);
+  \item \(\CH^r(S)=0\) for every \(r>0\).
+\end{enumerate}
+More precisely, for every \(r>0\), the additive orientation \(\MGL_S\to s_0\MGL_S=\HZ_S\) induces a canonical surjection
+\[
+  \pi_{-2r,-r}\MGL_S \twoheadrightarrow \CH^r(S).
+\]
+\end{theorem}
+
+\begin{proof}
+We analyze the effective slice tower \((f_q\MGL_S)_{q\ge 0}\) in diagonal bidegrees \((2n,n)\), checking convergence first, then deducing the edge surjection for \(n<0\), and finally identifying \(\lambda_R\) when all positive Chow groups vanish.
+
+\emph{Step 1: Slice identification and finite convergence.}
+By the integral Hopkins--Morel theorem of Bachmann--Hopkins \cite[Theorems~7.2--7.3]{mBH}, \(\MGL_S\) is \(0\)-effective (so \(f_0\MGL_S\simeq\MGL_S\)) and its slices are given for all \(q\ge 0\) by
+\[
+  s_q\MGL_S \simeq T_S^q \otimes \HZ_S \otimes L_q,
+\]
+with \(s_q\MGL_S=0\) for \(q<0\). Moreover, since \(S\) is Noetherian of finite Krull dimension \(d=\dim R<\infty\), Chen's convergence theorem \cite[Theorem~1.5]{mChen} shows that \(\pi_{a,b}(f_q\MGL_S)=0\) whenever \(q\ge\max(0,b)\) and \(q>a-b+2d\). Thus, in every fixed bidegree \((a,b)\), the slice exact couple vanishes identically for \(q\gg 0\) and therefore produces a \emph{finite} filtration on \(\pi_{a,b}\MGL_S\) whose associated graded is the \(E_\infty\)-page.
+
+\emph{Step 2: Differentials and the surjection onto \(\CH^r(S)\).}
+Because \(L_q\) is a finite free abelian group, the \(q\)th slice contributes to homological bidegree \((2n,n)\) the group
+\begin{equation}\label{eq:mdiag}
+  E_1^q(2n,n) = \pi_{2n,n}\bigl(T_S^q\otimes\HZ_S\otimes L_q\bigr)
+  \cong H^{2(q-n),\,q-n}(S)\otimes L_q \qquad (q\ge 0).
+\end{equation}
+For any \(j\ge 1\), an outgoing differential \(d_j\) leaving slice \(q\) in bidegree \((2n,n)\) targets slice \(q+j\) in bidegree \((2n-1,n)\), which is a subquotient of
+\[
+  \pi_{2n-1,n}\bigl(T_S^{q+j}\otimes\HZ_S\otimes L_{q+j}\bigr)
+  \cong H^{2(q+j-n)+1,\,q+j-n}(S)\otimes L_{q+j}.
+\]
+Setting \(b'=q+j-n\), the cohomological degree \(2b'+1\) always exceeds \(2b'\), so Lemma~\ref{lem:mchow} implies that \(H^{2b'+1,b'}(S)=0\) for every \(b'\in\Z\). Hence \emph{every outgoing differential from every diagonal position \eqref{eq:mdiag} vanishes}.
+
+Now let \(n=-r<0\) and consider slice \(q=0\). Since \(L_0=\Z\) and Lemma~\ref{lem:mchow} identifies \(H^{2r,r}(S)\cong\CH^r(S)\), the \(q=0\) entry is \(E_1^0(-2r,-r)\cong\CH^r(S)\). Outgoing differentials vanish by the calculation above, and there are no incoming differentials because \(s_q\MGL_S=0\) for \(q<0\). Thus \(E_\infty^0(-2r,-r)\cong\CH^r(S)\). Because \(\MGL_S=f_0\MGL_S\) and the slice filtration is finite, the \(q=0\) quotient is the top quotient of \(\pi_{-2r,-r}\MGL_S\), so the edge map induced by the additive orientation \(\MGL_S\to s_0\MGL_S=\HZ_S\) is a canonical surjection
+\[
+  \pi_{-2r,-r}\MGL_S \twoheadrightarrow H^{2r,r}(S)\cong\CH^r(S).
+\]
+This immediately yields \((2)\Rightarrow(3)\), while \((1)\Rightarrow(2)\) is immediate from \(L_n=0\) for \(n<0\).
+
+\emph{Step 3: Proof of \((3)\Rightarrow(1)\).}
+Assume \(\CH^r(S)=0\) for all \(r>0\). By Lemma~\ref{lem:mchow}, \(H^{2m,m}(S)=0\) for every \(m\neq 0\) (for \(m<0\) by negative-weight vanishing, and for \(m>0\) by hypothesis), while \(H^{0,0}(S)=\Z\).
+\begin{itemize}
+  \item For \(n<0\), every \(q\ge 0\) satisfies \(q-n>0\), so every term \eqref{eq:mdiag} vanishes. Finite convergence gives \(\pi_{2n,n}\MGL_S=0\).
+  \item For \(n\ge 0\), the unique nonzero term in \eqref{eq:mdiag} occurs at slice \(q=n\), where \(E_1^n(2n,n)=H^{0,0}(S)\otimes L_n\cong L_n\). Outgoing differentials vanish as in Step~2. Any incoming differential \(d_j\) (\(j\ge 1\)) comes from slice \(q=n-j\) in bidegree \((2n+1,n)\), which is a subquotient of
+  \[
+    \pi_{2n+1,n}\bigl(T_S^{n-j}\otimes\HZ_S\otimes L_{n-j}\bigr)
+    \cong H^{-2j-1,\,-j}(S)\otimes L_{n-j} = 0
+  \]
+  because the weight \(-j\) is negative (Lemma~\ref{lem:mchow}). Hence \(E_\infty^n(2n,n)\cong L_n\) is the sole nonzero associated graded piece of the finite filtration on \(\pi_{2n,n}\MGL_S\).
+\end{itemize}
+
+It remains to verify that \(\lambda_R\) itself is this isomorphism. Let \(i_0:\Spec k\hookrightarrow S\) be the closed point. Because \(i_0^*\) preserves effective spectra, the universal property of effective covers yields a natural comparison morphism \(i_0^*f_\bullet\MGL_S\to f_\bullet\MGL_k\) of slice towers. By the functoriality of the slice identification \cite[Theorem~7.3]{mBH}, the induced map on the unique surviving \(q=n\) term is \((H^{0,0}(S)\to H^{0,0}(k))\otimes\id_{L_n}\), which is \(\id_{L_n}\) because \(H^{0,0}(S)\to H^{0,0}(k)\) sends \(1\mapsto 1\). Consequently, the restriction map \(i_0^*:\pi_{2n,n}\MGL_S\to\pi_{2n,n}\MGL_k\) is an isomorphism for every \(n\in\Z\). Since \(i_0^*\circ\lambda_R=\lambda_k\) and \(\lambda_k\) is an isomorphism by \cite[Theorem~7.6]{mBH}, we conclude that \(\lambda_R\) is an isomorphism.
+\end{proof}
+
+\subsection{Regular local rings for which the criterion applies}\label{subsec:mcases}
+
+Theorem~\ref{thm:mcriterion} immediately converts known vanishing theorems for local Chow groups into integral cobordism coefficient theorems.
+
+\begin{corollary}\label{cor:mcases}
+Assume the point-purity hypothesis of Theorem~\ref{thm:mcriterion}. Then the integral coefficient map \(\lambda_R:L_*\to\bigoplus_{n\in\Z}\pi_{2n,n}\MGL_S\) is an isomorphism in each of the following cases:
+\begin{enumerate}
+  \item \(R\) is any regular Noetherian local ring of dimension at most three, including ramified mixed-characteristic rings;
+  \item \(R\) is a complete regular local ring of dimension four;
+  \item \(R=A^h\) is the henselization of a four-dimensional ramified regular local ring \(A\) essentially of finite type over an excellent discrete valuation ring;
+  \item \(R\) is an equicharacteristic regular local ring, or a regular local ring geometrically regular over a discrete valuation ring, of arbitrary finite dimension.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:mcriterion}, it suffices in each case to verify that \(\CH^r(R)=0\) for all \(r>0\).
+
+\emph{Step 1: Codimensions \(1\), \(2\), and \(d=\dim R\).}
+For any regular Noetherian local ring \(R\) of dimension \(d\):
+\begin{itemize}
+  \item \(\CH^1(R)=0\) because every regular local ring is a unique factorization domain, so every height-\(1\) prime ideal is principal.
+  \item If \(d>0\), then \(\CH^d(R)=0\): choosing a regular system of parameters \(x_1,\dots,x_d\) for the maximal ideal \(\mathfrak{m}_R\), the quotient \(R/(x_1,\dots,x_{d-1})\) is a one-dimensional regular local ring (a discrete valuation ring) with uniformizer \(\bar{x}_d\), whose divisor on \(\Spec R/(x_1,\dots,x_{d-1})\) is precisely the unique closed point \([\mathfrak{m}_R]\).
+  \item \(\CH^2(R)=0\) in all dimensions. To see this, consider Quillen's coniveau spectral sequence \cite[\S7, Theorem~5.4]{mQuillen}:
+  \[
+    E_1^{p,t} = \bigoplus_{x\in S^{(p)}} K_{-p-t}(\kappa(x)) \ \Longrightarrow\ K_{-p-t}(R),
+  \]
+  with \(d_j:E_j^{p,t}\to E_j^{p+j,t-j+1}\). At \((p,t)=(2,-2)\), we have \(E_2^{2,-2}=\operatorname{coker}(d_1)=\CH^2(R)\) (as \(K_{-1}=0\) for fields). Outgoing differentials \(d_j\) (\(j\ge 2\)) from \((2,-2)\) land in negative field \(K\)-groups and therefore vanish. The only possible incoming differential \(d_j\) (\(j\ge 2\)) has \(j=2\) and originates at \((0,-1)\). The group \(E_2^{0,-1}\) is the kernel of the divisor map \(K_1(\Frac R)=(\Frac R)^\times\to\bigoplus_{y\in S^{(1)}}\Z\), which equals \(R^\times\) because \(R\) is normal. Every unit in \(R^\times\) lifts to \(K_1(R)\) via the determinant/inclusion map, so every element of \(E_2^{0,-1}\) is a permanent cycle and \(d_2:E_2^{0,-1}\to E_2^{2,-2}\) vanishes. Thus \(E_\infty^{2,-2}=\CH^2(R)\). On the other hand, since \(R\) is local, every finitely generated projective \(R\)-module is free, so rank induces an isomorphism \(K_0(R)\xrightarrow{\sim} K_0(\Frac R)=\Z\), which is the edge map \(K_0(R)\to E_\infty^{0,0}\). Hence the positive coniveau filtration on \(K_0(R)\) vanishes, forcing \(\CH^2(R)=E_\infty^{2,-2}=0\).
+\end{itemize}
+For \(d\le 3\), the only positive codimensions are \(r\in\{1,2,d\}\), which proves~(1).
+
+\emph{Step 2: Dimension four and arbitrary-dimensional classes.}
+When \(d=4\), Step~1 leaves only the codimension-\(3\) group \(\CH^3(R)\). In~(2), \(\CH^3(R)=0\) by Lee's theorem \cite{mLee}. In~(3), \(\CH^3(R)=0\) by Dutta \cite[Corollary~5.5]{mDutta}. Finally, in~(4), the positive-codimension Chow groups vanish in the equicharacteristic case (by Popescu approximation and Gersten's conjecture over fields) and in the case geometrically regular over a discrete valuation ring by Skalit \cite[\S6.1, Corollary~6.4(ii)]{mSkalit}. Applying Theorem~\ref{thm:mcriterion} completes the proof.
+\end{proof}
+
+\begin{remark}[Unconditional integral and rational cases]\label{rem:unconditional}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Unconditional integral cases in Corollary~\ref{cor:mcases}(4).} For a regular local ring \(R\) that is geometrically regular over a mixed-characteristic discrete valuation ring, the integral isomorphism \(\lambda_R\) holds independently of point purity. Indeed, Popescu's theorem expresses \(R\) as a filtered colimit of smooth algebras localized at the preimages of \(\mathfrak{m}_R\). On each such local ring, the Bloch--Levine cycle comparison \cite[Remark~4.14, Theorem~9.3]{kBEM} and localization over open neighborhoods identify \(H^{2r,r}\) with \(\CH^r\) (which vanishes for \(r>0\) by \cite[Corollary~6.4(ii)]{mSkalit}) and give \(H^{a,b}=0\) for \(a>2b\) and \(b\ge 0\), while negative weights vanish by slice orthogonality. Continuity of motivic cohomology passes these vanishings to \(R\), after which the slice proof of Theorem~\ref{thm:mcriterion} applies verbatim. The same argument over the perfect prime field covers equicharacteristic regular local rings unconditionally. (Spitzweck's earlier mixed-characteristic theorem for rings regular over a discrete valuation ring inverted the residue characteristic \cite[Theorem~6.7]{mSpitz}.)
+  \item \emph{Unconditional rational isomorphism.} For \emph{every} regular Noetherian local ring \(R\), the rationalized map \(\lambda_R\otimes\Q\) is unconditionally an isomorphism. Indeed, by \cite[Corollaries~4.51--4.52, Theorem~9.3]{kBEM}, rational motivic cohomology identifies with the Adams eigenspaces of rational \(K\)-theory: \(H^{a,b}(S)_\Q\cong K_{2b-a}(R)_\Q^{(b)}\). On the diagonal \(a=2b\), every positive weight \(b>0\) vanishes because projective \(R\)-modules are free (so \(K_0(R)_\Q=\Q\) lies entirely in Adams weight \(0\)). In the rationalized slice spectral sequence of \(\MGL_S\), the sole surviving diagonal entry in bidegree \((2n,n)\) (\(n\ge 0\)) is \(L_n\otimes\Q\) at \(q=n\): incoming differentials originate in negative motivic weights, while outgoing differentials land in \(H^{2j+1,j}(S)_\Q\otimes L_{n+j}\cong K_{-1}(R)_\Q^{(j)}\otimes L_{n+j}=0\) because \(K_{-1}(R)=0\) for regular \(R\). Chen's bound \cite[Theorem~1.5]{mChen} still provides finite convergence after rationalization, and comparison with the residue field identifies the surviving map with \(\lambda_R\otimes\Q\).
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Relation to Claborn--Fossum and Gersten counterexamples]\label{rem:gersten}
+Condition~(3) of Theorem~\ref{thm:mcriterion} is the Claborn--Fossum local Chow group problem \cite[Conjecture~6.3]{mSkalit}; Theorem~\ref{thm:mcriterion} shows that even the additive quotient \(\MGL_S\to\HZ_S\) detects any nonzero positive-codimension Chow group of \(R\). Resolving cycle supports does not by itself resolve this problem, as one must still construct integral rational equivalences on \(S\) itself.
+
+Recent counterexamples to Gersten's conjecture in ramified mixed characteristic highlight the sharpness of avoiding Gersten acyclicity in Lemma~\ref{lem:mchow} and Corollary~\ref{cor:mcases}. Specifically, \cite[Theorem~1.1]{mGFive} and \cite[Theorem~1.1]{mGThree} exhibit two-dimensional ramified regular local rings of residue characteristic \(5\) with nonzero kernels of generic restriction on \(K_5\) and \(K_3\), respectively, and Feld \cite[Theorem~1.1]{feld} exhibits a nonzero finite-coefficient kernel in \(K_2(-;\Z/3)\) over the two-dimensional ramified ring \(\Z_3[[x,y]]/(3+x^2-y^3)\). Corollary~\ref{cor:mcases}(1) applies to all three rings under point purity: our proofs rely only on the \emph{cokernel} of Quillen's divisor map and the lifting of units in \(K_1\), never on generic injectivity of higher \(K\)-groups. Whether \(\CH^r(R)=0\) holds for all \(r>0\) over arbitrary ramified regular local rings of dimension at least four remains open.
+\end{remark}
+
+Finally, we show that the unrestricted integral cobordism conjecture for all regular Noetherian local rings reduces to the Chow vanishing problem on ramified arithmetic local models.
+
+\begin{corollary}[Reduction to arithmetic local rings]\label{cor:arithmetic-reduction}
+Assume integral motivic cohomology purity for all regular Noetherian local pairs (supplied by \textup{(LR)} and \cite[Theorem~A]{FY26}). Then \(\lambda_R\) is an isomorphism for every regular Noetherian local ring \(R\) if and only if, for every prime \(p\) and every ramified regular local ring \(A\) essentially of finite type over \(\Z_{(p)}\), one has \(\CH^r(A)=0\) for all \(r>0\).
+\end{corollary}
+
+\begin{proof}
+The forward implication is immediate from Theorem~\ref{thm:mcriterion} applied to each such arithmetic local ring \(A\).
+
+For the converse, let \(R\) be an arbitrary regular Noetherian local ring. If \(R\) is equicharacteristic, then \(\lambda_R\) is an isomorphism by Corollary~\ref{cor:mcases}(4). Assume therefore that \(R\) has mixed characteristic \((0,p)\). By Jin's approximation lemma \cite[Lemma~3.2, with \(I=0\)]{jinaway}, \(R\) can be written as a filtered colimit \(R=\varinjlim_\alpha R_\alpha\) of regular local rings \(R_\alpha\) essentially of finite type over \(\Z_{(p)}\), with local transition homomorphisms.
+
+Fix an index \(\alpha\). Because \(R_\alpha\to R\) is a unital ring homomorphism into a domain of characteristic \(0\), the element \(p\) is nonzero in the integral domain \(R_\alpha\); hence \(R_\alpha\) is flat over \(\Z_{(p)}\). We distinguish two cases:
+\begin{itemize}
+  \item If \(R_\alpha\) is unramified (i.e., \(p\notin\mathfrak{m}_{R_\alpha}^2\)), then \(p\) is part of a regular system of parameters, so the special fiber \(R_\alpha/pR_\alpha\) is regular. Since \(\F_p\) is perfect, this special fiber is geometrically regular, and the generic fiber \(R_\alpha[1/p]\) is regular over \(\Q\) and hence geometrically regular as well. Thus \(R_\alpha\) is geometrically regular over \(\Z_{(p)}\), and \(\lambda_{R_\alpha}\) is an isomorphism by Corollary~\ref{cor:mcases}(4).
+  \item If \(R_\alpha\) is ramified, then \(\CH^r(R_\alpha)=0\) for all \(r>0\) by hypothesis, so \(\lambda_{R_\alpha}\) is an isomorphism by Theorem~\ref{thm:mcriterion}.
+\end{itemize}
+Thus \(\lambda_{R_\alpha}\) is an isomorphism for every \(\alpha\). Writing \(S=\Spec R\cong\varprojlim_\alpha \Spec R_\alpha\), the absolute spectrum \(\MGL\) pulls back from \(\Spec\Z\) and the spheres \(\one(n)[2n]\) are compact, so continuity of \(\SH(-)\) on cofiltered limits of affine schemes \cite[Appendix~B]{cDFJK} yields a natural isomorphism
+\[
+  \varinjlim_\alpha \pi_{2n,n}\MGL_{\Spec R_\alpha} \xrightarrow{\ \sim\ } \pi_{2n,n}\MGL_S
+\]
+for every \(n\in\Z\). Because the orientation homomorphisms \(\lambda_{R_\alpha}\) are compatible with pullback along the transition maps, their filtered colimit is \(\lambda_R\), which is therefore an isomorphism.
+\end{proof}
+
+\section*{Acknowledgment}
+OpenAI Codex and Google Antigravity assisted with the development of the
+arguments, the preparation of the text, and the typesetting.
+
+\vspace{-6pt}
+\enlargethispage{1.5\baselineskip}
+{\emergencystretch=3em\linespread{0.90}\selectfont
+\bibliographystyle{amsplain}
+\bibliography{references}}
+
+\end{document}
